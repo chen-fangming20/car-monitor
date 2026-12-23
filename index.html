@@ -1,69 +1,65 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#132a86">
 <title>车况监测</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#23282d);--ink:light-dark(#101315,#f2f4f5);--dim:light-dark(#4d565e,#a7b0b8);--line:light-dark(#b9c2c9,#3a4249);--band:light-dark(#9fb0bc,#56646f);--red:#e8251a;--warn:light-dark(#ffd45c,#ffcb3d)}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
-main{max-width:720px;margin:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
-[hidden]{display:none!important}
-h2{font-size:20px;line-height:1.2;margin:28px 0 10px}p{margin:6px 0}small,.dim{color:var(--dim);font-size:14px}
-button,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600}
-button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel)}
-label{display:block;font-size:14px;color:var(--dim);margin:10px 0}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
-#head{padding:calc(20px + env(safe-area-inset-top)) max(16px,calc(50vw - 344px)) 20px;background:var(--ink);color:var(--bg)}
-#head.bad{background:var(--red);color:#fff}#head.warn{background:var(--warn);color:#101315}
-#head h1{font-size:32px;line-height:1.1;margin:0 0 6px}#head p{margin:0 0 14px}
-#head button{background:var(--bg);color:var(--ink)}#head.bad button{background:#fff;color:#101315}#head.warn button{background:#101315;color:#fff}
-#head button.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.strip{padding:14px 0 12px;border-bottom:1.5px solid var(--line)}
-.strip div:first-child{display:flex;justify-content:space-between;align-items:baseline}
-.strip b{font-size:34px;line-height:1;font-weight:650}.strip b i{font-size:15px;font-style:normal;font-weight:400;margin-left:4px;color:var(--dim)}
-.scale{position:relative;height:12px;margin-top:10px;background:var(--panel)}
-.scale span{position:absolute;inset-block:0;background:var(--band)}
-.scale em{position:absolute;top:-4px;height:20px;width:5px;margin-left:-2.5px;background:var(--ink)}
-.strip.bad b,.strip.bad b i{color:var(--red)}.strip.bad em{background:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;padding:16px 0}
-.grid b{display:block;font-size:21px;line-height:1.2}
-.card{background:var(--panel);padding:14px 16px;margin:10px 0;border-radius:6px}
-.card h3{margin:0 0 4px;font-size:18px}.card ol{margin:8px 0;padding-left:22px}
-.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:14px;font-weight:600;background:var(--line)}
-.tag.bad{background:var(--red);color:#fff}.tag.warn{background:var(--warn);color:#101315}
-.card ul{margin:6px 0;padding-left:0;list-style:none}.card li{margin:4px 0}summary{min-height:44px;padding:10px 0;color:var(--dim)}
-.drive #alerts,.drive #grid,.drive #ranges{display:none}.drive #head h1{font-size:44px}.drive .strip{padding:22px 0}.drive .strip b{font-size:64px}.drive .strip div:first-child{font-size:20px}
-.done h3{text-decoration:line-through;color:var(--dim)}
-nav{position:fixed;inset:auto 0 0;display:flex;background:var(--panel);border-top:1.5px solid var(--line);padding:4px max(8px,calc(50vw - 352px)) calc(4px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;color:var(--dim);padding:8px 2px;border-radius:0}nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--red)}
-svg{display:block;width:100%;height:110px;background:var(--panel)}
-dialog{border:0;border-radius:8px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#000a}
+:root{color-scheme:light dark;--bg:#fff;--soft:#f3f4f7;--ink:#14171f;--dim:#5b6170;--line:#dfe2e9;--blue:#1d43c6;--on:#fff;--wash:#1d43c61c;--dash:#132a86;--dash2:#0c1c60;--warn:#ffc53d;--warnbg:#fff4d6;--bad:#c81e2b;--badbg:#fde8e8;--ok:#1b7f4b;--num:"DIN Alternate","Helvetica Neue",sans-serif;--nav:calc(58px + env(safe-area-inset-bottom))}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--soft:#1d212b;--ink:#f1f3f8;--dim:#a3a9b8;--line:#2e3340;--blue:#86a5ff;--on:#0d1433;--wash:#86a5ff24;--dash:#14276f;--dash2:#0b1747;--warnbg:#3a2f12;--bad:#ff7a78;--badbg:#421c20;--ok:#5fd097}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;overflow-x:hidden;padding-bottom:var(--nav);-webkit-tap-highlight-color:transparent}
+h1{font-size:30px;line-height:1.15;margin:0;font-weight:650}h2{font-size:19px;line-height:1.3;margin:32px 0 8px;font-weight:650}h3{font-size:16.5px;line-height:1.35;margin:0;font-weight:600}p{margin:4px 0}.dim,.note{color:var(--dim)}.note{font-size:14px;margin-top:18px}
+button,input,textarea{font:inherit;color:inherit}button{min-height:44px;padding:8px 17px;border:0;border-radius:11px;background:var(--soft);font-weight:600;touch-action:manipulation}button:active{opacity:.7}button:disabled{opacity:.5}
+.main{background:var(--blue);color:var(--on)}.text{background:none;color:var(--dim);padding:8px;font-weight:500}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,textarea{width:100%;min-height:46px;padding:8px 13px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}::placeholder{color:var(--dim)}
+.row{display:flex;gap:10px;align-items:center}.row>.grow{flex:1}.wrap{flex-wrap:wrap}
+#dash{color:#fff;background:linear-gradient(var(--dash),var(--dash2));padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 18px max(18px,env(safe-area-inset-left));transition:background .4s}#dash.bad{background:linear-gradient(#a51624,#650b17)}
+#dash p{color:#d3dcff;font-size:15.5px}#dash.bad p{color:#ffdcdc}#dash .row{justify-content:center;margin-top:8px}#dash button{background:#ffffff26;color:#fff}#dash button.main{flex:1;max-width:340px;min-height:50px;background:#fff;color:#14171f;font-size:17px}
+#cluster{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;max-width:460px;margin:8px auto 0}#cluster svg{display:block;width:100%;height:auto;aspect-ratio:250/224}#cluster #g-rpm{grid-column:1/-1;order:-1;max-width:min(330px,37vh);margin:auto;aspect-ratio:328/290}
+#cluster text{fill:#fff;text-anchor:middle;font-family:var(--num)}#cluster .t{font-size:21px;fill:#c3cfff}#cluster .l{font:20px -apple-system,"PingFang SC",sans-serif;fill:#d3dcff}#cluster .n{font-size:56px}#g-rpm .t{font-size:18px}#g-rpm .l{font-size:15px}#g-rpm .n{font-size:92px}#g-rpm .m{font-size:29px}
+.needle{transition:transform .5s linear}.fill{transition:stroke-dashoffset .5s linear}.none .n,.none .m,.none .needle{opacity:.4}#cluster .none .n{font-size:34px}.hot .n{fill:#ffb3a8!important}.hot .fill{stroke:#ff8172}
+#alarm{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:#c81e2b;color:#fff;font-weight:600}
+section{max-width:720px;margin:auto}.body{padding:22px max(18px,env(safe-area-inset-right)) 30px max(18px,env(safe-area-inset-left))}section>.body:first-child{padding-top:calc(24px + env(safe-area-inset-top))}#alarm:not([hidden])~section>.body:first-child{padding-top:22px}.body>h2:first-child,#idle>h2:first-child{margin-top:4px}
+#p-live{max-width:none}#p-live .body{max-width:720px;margin:auto}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:3px 0 9px 37px}.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--wash);color:var(--blue);font:600 16px/27px var(--num);text-align:center}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.cells div{padding:9px 0;border-top:1px solid var(--line)}.cells span{display:block;color:var(--dim);font-size:14.5px}.cells b{font:600 27px/1.2 var(--num)}.cells small{color:var(--dim);font-size:14px;margin-left:4px}
+.say{display:flex;align-items:flex-start;gap:11px;width:100%;margin-bottom:8px;padding:12px 14px;border-radius:12px;background:var(--warnbg);text-align:left;font-weight:400}.say.bad{background:var(--badbg)}.say p{font-size:14.5px;margin:2px 0 0;color:var(--dim)}
+.mark{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--warn);color:#14171f;font:700 15px/1 var(--num)}.mark.bad{background:var(--bad);color:var(--bg)}.mark.no{background:var(--line);color:var(--ink)}
+.chip{display:inline-block;padding:2px 11px;border-radius:13px;font-size:14px;font-weight:600;background:var(--soft)}.chip.warn{background:var(--warn);color:#14171f}.chip.bad{background:var(--bad);color:var(--bg)}
+.code{margin:0 -4px 14px;padding:20px 18px;border-radius:18px;background:var(--soft)}.code>b{display:inline-block;font:600 46px/1 var(--num);margin-right:12px}.code>.chip{vertical-align:10px}.code h3{font-size:18.5px;margin-top:8px}.code h4{margin:18px 0 8px;font-size:16px}.code ul{list-style:none;margin:0;padding:0}.code ul li{display:flex;gap:10px;padding:3px 0 8px}.code>button{width:100%;margin-top:14px}.code>button:disabled{background:var(--line)}
+.line{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.line>div{flex:1}.line p,.item p{color:var(--dim);font-size:14.5px;margin:1px 0 0}.line .v{font:600 21px var(--num);flex:none;width:70px;align-self:flex-start}summary{min-height:36px;padding-top:7px;color:var(--dim);font-size:14.5px}
+.empty{padding:34px 20px;border-radius:14px;background:var(--soft);color:var(--dim);text-align:center}
+.odo{padding:20px 18px;border-radius:18px;background:linear-gradient(var(--dash),var(--dash2));color:#fff}.odo p{color:#d3dcff;font-size:14px;margin:8px 0 16px}#wheels{display:flex;gap:4px;align-items:flex-end}#wheels span{flex:0 1 44px;height:60px;border-radius:6px;background:linear-gradient(#0a1440,#1c2f86 48%,#1c2f86 52%,#0a1440);font:600 42px/61px var(--num);text-align:center}#wheels small{margin:0 0 7px 5px;font-size:17px}.odo input,.odo button{border:0;background:#fff;color:#14171f}.odo ::placeholder{color:#5b6170}
+.tick{flex:none;width:44px;height:44px;margin:0 -8px 0 -9px;padding:0;background:none}.tick::before{content:"";display:block;width:26px;height:26px;margin:auto;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dim)}.done .tick::before{content:"✓";background:var(--ok);box-shadow:none;color:var(--bg);font-size:16px;line-height:26px}.done h3{text-decoration:line-through;color:var(--dim)}
+.item{padding:14px 0 10px;border-top:1px solid var(--line)}.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:11px 0 5px}.bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}.item .row p{flex:1}
+.chart{position:relative;margin:14px 0 20px}.chart header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}.chart span{color:var(--dim);font-size:14.5px}.chart svg{display:block;width:100%;touch-action:pan-y}.chart text{fill:var(--dim);font:14px var(--num)}.tip{position:absolute;top:30px;padding:4px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;pointer-events:none;white-space:nowrap}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:12px 0}.nums b{display:block;font:600 32px/1.15 var(--num)}.nums b small{font-size:16px;color:var(--dim);margin-left:4px}.nums span{color:var(--dim);font-size:14.5px}
+nav{position:fixed;z-index:6;inset:auto 0 0;height:var(--nav);display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:0 max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px,env(safe-area-inset-left))}
+nav button{position:relative;flex:1;max-width:170px;display:grid;place-items:center;align-content:center;gap:2px;padding:4px 0;border-radius:0;background:none;color:var(--dim);font-size:13px;font-weight:500}nav button[aria-current]{color:var(--blue);font-weight:650}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}nav i{position:absolute;top:4px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--warn);color:#14171f;font:600 13px/19px var(--num)}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 28px));padding:22px 20px}dialog::backdrop{background:#0008}dialog h2{margin:0 0 12px}label{display:block;font-size:14.5px;color:var(--dim);margin-bottom:12px}label input{color:var(--ink);margin-top:3px;font-size:16px;-webkit-appearance:none;appearance:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.drive .body{display:none}.drive #dash{min-height:calc(100vh - var(--nav));min-height:calc(100dvh - var(--nav));display:flex;flex-direction:column}.drive #cluster{width:100%;margin:auto}.drive #dash h1{font-size:36px}.drive #dash p{font-size:18px}
+@media (orientation:landscape) and (min-width:560px){#cluster{grid-template-columns:1fr 1.45fr 1fr;align-items:center;max-width:860px;margin-top:0}#cluster #g-rpm{grid-column:2;order:0;max-width:none}#g-temp{order:-1}#cluster svg,#cluster #g-rpm{max-height:calc(100vh - var(--nav) - 88px)}#dash h1,.drive #dash h1{font-size:26px}.drive #dash{padding-top:10px;padding-bottom:8px}.drive #dash p{font-size:15.5px}.drive #dash .row{display:none}}
+@media (orientation:landscape) and (max-height:480px){:root{--nav:calc(46px + env(safe-area-inset-bottom))}nav button{min-height:0;grid-template-columns:auto auto;gap:7px;justify-content:center}nav svg{width:21px;height:21px}nav button:has(i){grid-template-columns:auto auto auto}nav i{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header id="head"><h1 id="verdict">未连接</h1><p id="sub">插好盒子，车打到 ON 档，退出万车宝 App</p>
-<div class="row"><button id="go">连接盒子</button><button id="demo" class="alt">看演示</button><button id="mute" class="alt" hidden>报警声：开</button></div></header>
-<main>
-<section id="p-live"><div id="alerts"></div><div id="strips"></div><div id="grid" class="grid"></div>
-<small id="ranges">色带是一般参考范围，不是你这款车的厂家标准。</small></section>
-<section id="p-codes" hidden><h2>故障码</h2><p id="codeinfo" class="dim">连接后自动读取，之后每分钟复查一次。</p><div id="codes"></div>
-<h2>出现过的故障码</h2><div id="hist"></div><small>本 App 只读取，不会清除故障码。先修好再让修理店清码，否则证据会丢失。</small></section>
-<section id="p-care" hidden><h2>当前里程</h2><div class="row"><input id="odo" class="grow" inputmode="numeric" placeholder="照仪表盘填写，单位 km" aria-label="当前里程"><button id="odosave">保存</button></div>
-<small>你的车不向盒子提供总里程。连接时会按车速估算累加，请隔段时间照仪表盘校正。</small>
-<h2>待修</h2><div id="todo"></div><div class="row"><input id="newtodo" class="grow" placeholder="例如：右后轮异响" aria-label="新的待修项目"><button id="addtodo">添加</button></div>
-<h2>定期保养</h2><small>间隔是通用参考值，请点“修改”按你的保养手册调整。</small><div id="items"></div><button id="additem" class="alt">增加保养项目</button></section>
-<section id="p-log" hidden><h2>最近一次行程</h2><div id="chart"></div><h2>行程记录</h2><div id="trips"></div>
-<h2>给修理店的报告</h2><div class="row"><button id="report">生成并复制</button><button id="backup" class="alt">备份数据</button><button id="restore" class="alt">恢复备份</button></div>
-<p id="copied" class="dim" role="status"></p><textarea id="out" rows="10" aria-label="报告或备份内容" hidden></textarea><button id="dorestore" hidden>用上面的内容恢复</button></section>
-</main>
-<nav id="nav"><button data-p="live">车况</button><button data-p="codes">故障</button><button data-p="care">保养</button><button data-p="log">行程</button></nav>
-<dialog id="dlg"><form id="form"><h2 style="margin-top:0">保养项目</h2>
-<label>名称<input id="f-name" required></label><label>间隔里程（km，不按里程就留空）<input id="f-km" inputmode="numeric"></label><label>间隔时间（月，不按时间就留空）<input id="f-mo" inputmode="numeric"></label>
+<div id="alarm" role="alert" hidden></div>
+<section id="p-live"><div id="dash"><h1 id="verdict">未连接</h1><p id="sub"></p><div id="cluster"></div>
+<div class="row"><button id="go" class="main">连接盒子</button><button id="demo">看演示</button><button id="mute" hidden></button></div></div>
+<div class="body"><div id="idle"><h2>连接前</h2><ol class="steps"><li>把盒子插到车上，车打到 ON 档。</li><li>完全退出万车宝，Mac 上的车况监测也要断开。</li><li>点“连接盒子”，在列表里选 AD20 开头的那个。</li></ol><h2>接下来的保养</h2><div id="nextcare"></div></div>
+<div id="busy"><div id="alerts"></div><div id="grid"></div><p class="note">表盘外圈的亮色弧线是一般参考范围，不是你这款车的厂家标准。请保持本页打开、屏幕亮着，否则会停止监测。</p></div></div></section>
+<section id="p-codes" hidden><div class="body"><h1>故障</h1><p id="codeinfo" class="dim"></p><div id="codes" style="margin-top:16px"></div>
+<h2>出现过的故障码</h2><div id="hist"></div><p class="note">本 App 只读取，不会清除故障码。先修好再让修理店清码，否则证据会丢失。</p></div></section>
+<section id="p-care" hidden><div class="body"><h1 style="margin-bottom:16px">保养</h1><div class="odo"><div id="wheels" role="img"></div><p>当前里程。连接时按车速估算累加，请隔段时间校正。</p><div class="row"><input id="odo" class="grow" inputmode="numeric" placeholder="照仪表盘填写" aria-label="当前里程，单位 km"><button id="odosave">校正</button></div></div>
+<h2>待修</h2><div id="todo"></div><div class="row" style="margin-top:8px"><input id="newtodo" class="grow" placeholder="例如：右后轮异响" aria-label="新的待修项目"><button id="addtodo">添加</button></div>
+<h2>定期保养</h2><div id="items"></div><button id="additem" style="width:100%;margin-top:8px">增加保养项目</button><p class="note">间隔是通用参考值，请点“修改”按你的保养手册调整。</p></div></section>
+<section id="p-log" hidden><div class="body"><h1>行程</h1><div id="chart" style="margin-top:14px"></div><h2>行程记录</h2><div id="trips"></div>
+<h2>报告和备份</h2><button id="report" class="main" style="width:100%">生成给修理店的报告</button><div class="row" style="margin-top:10px"><button id="backup" class="grow">备份数据</button><button id="restore" class="grow">恢复备份</button></div>
+<p id="copied" class="dim" role="status"></p><textarea id="out" rows="10" aria-label="报告或备份内容" hidden></textarea><button id="dorestore" class="main" hidden style="width:100%;margin-top:8px">恢复</button></div></section>
+<nav id="nav" aria-label="页面"></nav>
+<dialog id="dlg"><form id="form"><h2>保养项目</h2><label>名称<input id="f-name" required></label>
+<div class="pair"><label>间隔里程（km）<input id="f-km" inputmode="numeric" placeholder="不按里程"></label><label>间隔时间（月）<input id="f-mo" inputmode="numeric" placeholder="不按时间"></label></div>
 <label>上次保养里程（km）<input id="f-lkm" inputmode="numeric"></label><label>上次保养日期<input id="f-ld" type="date"></label>
-<div class="row"><button>保存</button><button type="button" class="alt" id="f-cancel">取消</button><button type="button" class="alt" id="f-del">删除</button></div></form></dialog>
+<div class="row"><button type="button" class="text" id="f-del">删除</button><span class="grow"></span><button type="button" id="f-cancel">取消</button><button class="main">保存</button></div></form></dialog>
 <script>
 // AD20 dongle protocol. Read-only: only OBD modes 01, 03 and 07 can be sent.
 // Frame: AA(out)/55(in) seq len 60 body xor; escapes hdr->hdr+1,02  hdr+1->hdr+1,01
@@ -162,7 +158,8 @@ const AD20 = (() => {
   return { SERVICE, WRITE, NOTIFY, encode, Decoder, Client };
 })();
 </script><script>
-{
+(function () {
+'use strict';
 const $ = id => document.getElementById(id), KEY = 'carmon.v1';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -376,39 +373,68 @@ function demoClient() {
 }
 
 // ---------- screens ----------
-const STRIPS = [['volt', '电瓶电压', 'V', 10, 16, 13.2, 15, 2], ['temp', '水温', '°C', 0, 130, 80, 108, 0], ['rpm', '转速', '转', 0, 6000, 600, 3000, 0]];
-const SMALL = [['speed', '车速', 'km/h', 0], ['load', '负荷', '%', 0], ['fuel', '油量', '%', 0], ['stft', '短期修正', '%', 1], ['ltft', '长期修正', '%', 1], ['thr', '节气门', '%', 1], ['map', '进气压力', 'kPa', 0], ['maf', '空气流量', 'g/s', 1], ['o2ma', '前氧电流', 'mA', 2]];
-const show = (k, n) => { const x = get(k); return x === null ? '—' : (Math.abs(x) < .5 * 10 ** -n ? 0 : x).toFixed(n); };
-const BAD = { volt: ['over', 'low', 'flat'], temp: ['hot'] };
+const STRIPS = [['volt', '电瓶电压', 'V', 2], ['temp', '水温', '°C', 0], ['rpm', '转速', '转', 0]];
+const SMALL = [['speed', '车速', 'km/h', 0], ['load', '发动机负荷', '%', 0], ['fuel', '油量', '%', 0], ['stft', '短期燃油修正', '%', 1], ['ltft', '长期燃油修正', '%', 1], ['thr', '节气门开度', '%', 1], ['map', '进气压力', 'kPa', 0], ['maf', '空气流量', 'g/s', 1], ['o2ma', '前氧电流', 'mA', 2], ['o2b', '后氧电压', 'V', 2]];
+const CELLS = [['燃油与氧传感器', ['stft', 'ltft', 'o2ma', 'o2b']], ['进气与负荷', ['load', 'thr', 'map', 'maf', 'fuel']]];
+const TABS = [['live', '车况', '<path d="M3.500 15a7 7 0 1 1 13 0M10 12l3-4"/>'], ['codes', '故障', '<path d="M10 3 2.500 16.500h15zM10 8.500v3.500M10 14.300v.1"/>'], ['care', '保养', '<path d="M12.500 3.500a4 4 0 0 0-3.700 5.600L3.500 14.400l2.100 2.100 5.300-5.300a4 4 0 0 0 5.400-4.700l-2.300 2.200-2-.5-.5-2z"/>'], ['log', '行程', '<path d="M6 17 8 3M14 17 12 3M10 4v2M10 9v2M10 14v2"/>']];
+const show = (k, n) => { const x = get(k); return x === null ? '—' : (Math.abs(x) < .5 * 10 ** -n ? 0 : x).toFixed(n).replace('-', '−'); };
+const nice = t => { const d = new Date(t), hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`; return day(t) === day() ? `今天 ${hm}` : `${d.getFullYear() === new Date().getFullYear() ? '' : d.getFullYear() + '年'}${d.getMonth() + 1}月${d.getDate()}日 ${hm}`; };
+const put2 = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };          // leave the page alone when nothing changed
+const btn = e => e.target.closest('button');
+const sure = b => { if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = '确定删除？'; return false; };
 let page = 'live';
+
+// the three dials: built once, then only the needle, arc and digits move
+const DIAL = [{ k: 'rpm', cx: 170, cy: 170, r: 158, box: '6 8 328 290', lo: 0, hi: 7000, step: 1000, div: 1000, bad: [], ids: [] },
+  { k: 'temp', cx: 125, cy: 122, r: 112, box: '0 0 250 224', lo: 40, hi: 130, step: 30, good: [80, 108], bad: [[110, 130]], ids: ['hot', 'warm'], u: '°C', name: '水温', dp: 0 },
+  { k: 'volt', cx: 125, cy: 122, r: 112, box: '0 0 250 224', lo: 10, hi: 16, step: 2, good: [13.2, 15], bad: [[10, 12.2], [15.2, 16]], ids: ['over', 'low', 'weak', 'flat'], u: 'V', name: '电瓶电压', dp: 2 }];
+const SWEEP = 252, ang = (d, x) => (Math.max(d.lo, Math.min(d.hi, x)) - d.lo) / (d.hi - d.lo) * SWEEP - SWEEP / 2;
+const spot = (d, a, r) => { const t = (a - 90) * Math.PI / 180; return [(d.cx + r * Math.cos(t)).toFixed(1), (d.cy + r * Math.sin(t)).toFixed(1)]; };
+const arc = (d, a, b, r) => `M${spot(d, a, r)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${spot(d, b, r)}`;
+function buildDials() {
+  $('cluster').innerHTML = DIAL.map(d => {
+    const big = d.k === 'rpm', W = big ? 14 : 13, n = big ? 5 : 6; let t = '';
+    for (let i = 0; i <= (d.hi - d.lo) / d.step * n; i++) { const x = d.lo + i * d.step / n, a = ang(d, x), M = i % n === 0, [x1, y1] = spot(d, a, d.r - W - 3), [x2, y2] = spot(d, a, d.r - W - (M ? 14 : 9)); t += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fff" stroke-opacity="${M ? .9 : .35}" stroke-width="${M ? 2.5 : 1.5}"/>`; if (M) { const [tx, ty] = spot(d, a, d.r - W - 31); t += `<text class="t" x="${tx}" y="${+ty + 7}">${Math.round(x / (d.div || 1))}</text>`; } }
+    const zone = (z, c) => `<path d="${arc(d, ang(d, z[0]), ang(d, z[1]), d.r + 6)}" fill="none" stroke="${c}" stroke-width="4"/>`, { cx, cy } = d, top = cy - d.r;
+    return `<svg id="g-${d.k}" viewBox="${d.box}" role="img" aria-label="${big ? '车速和转速' : d.name}"><path d="${arc(d, -SWEEP / 2, SWEEP / 2, d.r - W / 2)}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="${W}"/>${d.good ? zone(d.good, '#a9c1ff') : ''}${d.bad.map(z => zone(z, '#ff8172')).join('')}
+      <path class="fill" d="${arc(d, -SWEEP / 2, SWEEP / 2, d.r - W / 2)}" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100" fill="none" stroke="#a9c1ff" stroke-width="${W}"/>${t}
+      <g class="needle" style="transform-origin:${cx}px ${cy}px;transform:rotate(${-SWEEP / 2}deg)"><path d="M${cx - 6} ${top + W + 16}L${cx - 2} ${top - 3}h4L${cx + 6} ${top + W + 16}z" fill="#fff"/></g>
+      ${big ? `<text class="l" x="${cx}" y="${cy - 62}">×1000</text><text class="n" x="${cx}" y="${cy + 24}">—</text><text class="l" x="${cx}" y="${cy + 48}">km/h</text><text class="m" x="${cx}" y="${cy + 98}">—</text><text class="l" x="${cx}" y="${cy + 119}">转/分</text>` : `<text class="n" x="${cx}" y="${cy + 18}">—</text><text class="l" x="${cx}" y="${cy + 45}">${d.u}</text><text class="l" x="${cx}" y="${cy + 94}">${d.name}</text>`}</svg>`; }).join('');
+}
+function dials() {
+  for (const d of DIAL) { const g = $('g-' + d.k), x = get(d.k), a = x === null ? -SWEEP / 2 : ang(d, x); g.querySelector('.needle').style.transform = `rotate(${a}deg)`; g.querySelector('.fill').style.strokeDashoffset = 100 - (a + SWEEP / 2) / SWEEP * 100;
+    g.classList.toggle('none', x === null); g.classList.toggle('hot', active.some(z => d.ids.includes(z.id))); g.querySelector('.n').textContent = d.k === 'rpm' ? show('speed', 0) : show(d.k, d.dp); if (d.k === 'rpm') g.querySelector('.m').textContent = show('rpm', 0); }
+}
+const shown = () => [...new Set([...(cur.conf || []), ...(cur.pend || [])])];
 function draw() {
-  const top = active[0], on = state === 'on', noCar = on && dead > 2;
-  $('head').className = !on ? '' : top?.lv === 2 ? 'bad' : top ? 'warn' : '';
-  $('verdict').textContent = state === 'off' ? '未连接' : state === 'wait' ? '连接中' : noCar ? '车辆没有回应' : top ? top.t : cur.conf ? '目前没发现异常' : '正在读取';
-  $('sub').textContent = (demo ? '演示数据，不是你的车。' : '') + (state !== 'on' ? msg || '插好盒子，车打到 ON 档，退出万车宝 App' : noCar ? '请把车打到 ON 档' : top ? top.tip : '只在本页打开、屏幕亮着时监测') + (canSave ? '' : ' 注意：浏览器不允许保存数据，请先备份。');
-  $('go').textContent = state === 'off' ? '连接盒子' : '断开'; $('demo').hidden = state !== 'off'; $('mute').hidden = state === 'off'; $('mute').textContent = '报警声：' + (muted ? '关' : '开');
+  const top = active[0], on = state === 'on', off = state === 'off', noCar = on && dead > 2, bad = on && top?.lv === 2;
+  const count = { codes: shown().length, care: db.items.filter(i => left(i).f < .1).length };
+  put2($('nav'), TABS.map(([k, n, ic]) => `<button data-p="${k}" ${k === page ? 'aria-current="page"' : ''}><svg viewBox="0 0 20 20" aria-hidden="true">${ic}</svg><span>${n}</span>${count[k] ? `<i>${count[k]}</i>` : ''}</button>`).join(''));
+  $('alarm').hidden = !bad || page === 'live'; if (bad) $('alarm').textContent = `${top.t}。${top.tip}`;
   document.body.classList.toggle('drive', page === 'live' && on && get('speed') > 5);
   if (page === 'live') {
-    $('alerts').innerHTML = active.slice(1).map(a => `<div class="card"><span class="tag ${a.lv > 1 ? 'bad' : 'warn'}">${a.lv > 1 ? '严重' : '注意'}</span> <b>${esc(a.t)}</b><p>${esc(a.tip)}</p></div>`).join('');
-    $('strips').innerHTML = STRIPS.map(([k, n, u, lo, hi, a, b, dp]) => { const x = get(k), P = y => Math.max(0, Math.min(100, (y - lo) / (hi - lo) * 100));
-      return `<div class="strip ${active.some(z => BAD[k]?.includes(z.id)) ? 'bad' : ''}"><div><span>${n}</span><b>${show(k, dp)}<i>${u}</i></b></div><div class="scale"><span style="left:${P(a)}%;width:${P(b) - P(a)}%"></span>${x === null ? '' : `<em style="left:${P(x)}%"></em>`}</div></div>`; }).join('');
-    $('grid').innerHTML = SMALL.map(([k, n, u, dp]) => `<div><small>${n}</small><b>${show(k, dp)} <small>${u}</small></b></div>`).join('');
+    $('dash').className = bad ? 'bad' : '';
+    $('verdict').textContent = off ? '未连接' : !on ? '连接中' : noCar ? '车辆没有回应' : top ? top.t : cur.conf ? '目前没发现异常' : '正在读取';
+    $('sub').textContent = (demo ? '演示数据，不是你的车。' : '') + (!on ? msg || '连接后，这里会显示车辆的实时状态。' : noCar ? '请把车打到 ON 档' : top ? top.tip : '正在监测和记录') + (canSave ? '' : ' 注意：浏览器不允许保存数据，请先备份。');
+    $('go').textContent = off ? '连接盒子' : demo ? '退出演示' : '断开'; $('go').className = off ? 'main' : ''; $('demo').hidden = !off; $('mute').hidden = off; $('mute').textContent = muted ? '报警声已关' : '报警声已开';
+    $('idle').hidden = !off; $('busy').hidden = off; dials();
+    if (off) { const s = db.items.map(i => [i, left(i)]).filter(x => x[1].f < 9).sort((a, b) => a[1].f - b[1].f).slice(0, 3); put2($('nextcare'), s.map(([i, l]) => `<div class="line"><div><h3>${esc(i.name)}</h3></div><span class="chip ${l.cls}">${l.t.split('，')[0]}</span></div>`).join('') || '<p class="dim">在“保养”里填上里程和上次保养，这里就会提醒。</p>'); }
+    else { put2($('alerts'), active.slice(1).map(a => `<div class="say ${a.lv > 1 ? 'bad' : ''}"><span class="mark ${a.lv > 1 ? 'bad' : ''}">!</span><div><h3>${esc(a.t)}</h3><p>${esc(a.tip)}</p></div></div>`).join(''));
+      put2($('grid'), CELLS.map(([h, ks]) => `<h2>${h}</h2><div class="cells">${ks.map(k => { const [, n, u, dp] = SMALL.find(s => s[0] === k); return `<div><span>${n}</span><b>${show(k, dp)}</b><small>${u}</small></div>`; }).join('')}</div>`).join('')); }
   }
   if (page === 'codes') drawCodes();
   if (page === 'log' && trip) drawChart();
 }
 let codeSig = '';
-const ev = c => { const e = evidence(c); return '<p><b>数据怎么说</b></p>' + (e.length ? `<ul>${e.map(([ok, t]) => `<li><span class="tag ${ok ? 'warn' : ''}">${ok ? '支持' : ok === 0 ? '不支持' : '不确定'}</span> ${esc(t)}</li>`).join('')}</ul>` : '<p>没有能直接对应这个代码的数据。</p>') + '<small>数据只能缩小范围，最后是哪个零件要靠实际测量确认。</small>'; };
-const NAMES = () => [...STRIPS.map(s => [s[0], s[1], s[2], s[7]]), ...SMALL, ['o2b', '后氧电压', 'V', 2]];
+const ev = c => { const e = evidence(c); return '<h4>数据怎么说</h4>' + (e.length ? `<ul>${e.map(([ok, t]) => `<li><span class="mark ${ok ? '' : 'no'}" role="img" aria-label="${ok ? '支持' : ok === 0 ? '不支持' : '不确定'}">${ok ? '✓' : ok === 0 ? '×' : '?'}</span><span>${esc(t)}${ok ? '' : ok === 0 ? '（不支持）' : '（不确定）'}</span></li>`).join('')}</ul>` : '<p>没有能直接对应这个代码的数据。</p>'); };
+const NAMES = () => [...STRIPS, ...SMALL];
 const snapText = h => h.snap ? NAMES().filter(([k]) => k in h.snap.v).map(([k, n, u, dp]) => `${n} ${(+h.snap.v[k]).toFixed(dp)} ${u}`).join('，') : '';
 function drawCodes() {
-  const seen = [...new Set([...(cur.conf || []), ...(cur.pend || [])])];
-  const sig = JSON.stringify([cur, db.codes, db.todo.map(t => [t.code, t.done]), seen.map(evidence)]); if (sig === codeSig) return; codeSig = sig;
-  const all = seen;
-  $('codeinfo').textContent = cur.t ? `${clock(cur.t)} 读取` + (cur.conf && cur.pend ? '' : '，部分项目车辆没有回应') : '连接后自动读取，之后每分钟复查一次。';
-  $('codes').innerHTML = all.map(c => { const [t, tip, st] = info(c), sure = cur.conf?.includes(c), has = db.todo.some(x => x.code === c && !x.done);
-    return `<div class="card"><h3>${esc(c)} <span class="tag ${sure ? 'bad' : 'warn'}">${sure ? '已确认' : '待定'}</span></h3><b>${esc(t)}</b><p>${esc(tip)}</p>${ev(c)}${st.length ? `<p><b>建议检查顺序</b></p><ol>${st.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}<button data-todo="${esc(c)}" ${has ? 'disabled class="alt"' : ''}>${has ? '已在待修' : '加入待修'}</button></div>`; }).join('') || (cur.conf && cur.pend ? '<div class="card">没有读到故障码。</div>' : '');
-  $('hist').innerHTML = Object.entries(db.codes).sort((a, b) => b[1].last - a[1].last).map(([c, h]) => `<div class="card"><h3>${esc(c)}</h3><p>${esc(info(c)[0])}</p><small>首次 ${clock(h.first)}，最近 ${clock(h.last)}，在 ${+h.n} 次连接中出现</small>${h.snap ? `<details><summary>第一次记录时的数据</summary><small>${esc(snapText(h))}</small></details>` : ''}</div>`).join('') || '<p class="dim">还没有记录。</p>';
+  const seen = shown(), sig = JSON.stringify([cur, state, db.codes, db.todo.map(t => [t.code, t.done]), seen.map(evidence)]); if (sig === codeSig) return; codeSig = sig;
+  $('codeinfo').textContent = cur.t ? `${nice(cur.t)} 读取，每分钟复查` + (cur.conf && cur.pend ? '' : '。部分项目车辆没有回应') : '连接后自动读取，之后每分钟复查一次。';
+  $('codes').innerHTML = seen.map(c => { const [t, tip, st] = info(c), ok = cur.conf?.includes(c), has = db.todo.some(x => x.code === c && !x.done);
+    return `<article class="code"><b>${esc(c)}</b><span class="chip ${ok ? 'bad' : 'warn'}">${ok ? '已确认' : '待定'}</span><h3>${esc(t)}</h3><p>${esc(tip)}</p>${ev(c)}${st.length ? `<h4>建议检查顺序</h4><ol class="steps">${st.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}<p class="dim" style="font-size:14px">数据只能缩小范围，最后是哪个零件要靠实际测量确认。</p><button class="${has ? '' : 'main'}" data-todo="${esc(c)}" ${has ? 'disabled' : ''}>${has ? '已在待修' : '加入待修'}</button></article>`; }).join('') || `<div class="empty">${cur.conf && cur.pend ? '没有读到故障码。' : '连接盒子后，这里会列出故障码、数据依据和检查顺序。'}</div>`;
+  $('hist').innerHTML = Object.entries(db.codes).sort((a, b) => b[1].last - a[1].last).map(([c, h]) => `<div class="line"><span class="v">${esc(c)}</span><div><h3>${esc(info(c)[0])}</h3><p>首次 ${nice(h.first)}，最近 ${nice(h.last)}，${+h.n} 次连接中出现</p>${h.snap ? `<details><summary>第一次记录时的数据</summary><p>${esc(snapText(h))}</p></details>` : ''}</div></div>`).join('') || '<p class="dim">还没有记录。</p>';
 }
 function left(i) { // how much is left before an item is due
   const r = [];
@@ -419,40 +445,59 @@ function left(i) { // how much is left before an item is due
   return { f, cls: f < 0 ? 'bad' : f < .1 ? 'warn' : '', t: r.map(x => x[1](x[2])).join('，') };
 }
 function drawCare() {
-  if (document.activeElement !== $('odo')) $('odo').value = db.odo === null ? '' : Math.round(db.odo);
-  $('todo').innerHTML = [...db.todo].sort((a, b) => !!a.done - !!b.done).map(t => `<div class="card ${t.done ? 'done' : ''}"><h3>${esc(t.t)}</h3><small>${t.done ? '完成于 ' + clock(t.done) : '添加于 ' + clock(t.at)}</small><div class="row"><button class="alt" data-done="${esc(t.id)}">${t.done ? '重新打开' : '已修好'}</button><button class="alt" data-rm="${esc(t.id)}">删除</button></div></div>`).join('') || '<p class="dim">没有待修项目。</p>';
-  $('items').innerHTML = db.items.map(i => [i, left(i)]).sort((a, b) => a[1].f - b[1].f).map(([i, l]) => `<div class="card"><h3>${esc(i.name)}</h3><span class="tag ${l.cls}">${l.t}</span> <small>${[i.km && `每 ${+i.km} km`, i.mo && `每 ${+i.mo} 个月`].filter(Boolean).join(' 或 ')}</small><div class="row" style="margin-top:10px"><button data-today="${esc(i.id)}">今天做了</button><button class="alt" data-edit="${esc(i.id)}">修改</button></div></div>`).join('');
+  const o = db.odo === null ? '––––––' : String(Math.round(db.odo)).padStart(6, '0'); $('wheels').setAttribute('aria-label', db.odo === null ? '还没填里程' : `${Math.round(db.odo)} 公里`);
+  put2($('wheels'), [...o].map(c => `<span>${c}</span>`).join('') + '<small>km</small>');
+  put2($('todo'), [...db.todo].sort((a, b) => !!a.done - !!b.done).map(t => `<div class="line ${t.done ? 'done' : ''}"><button class="tick" data-done="${esc(t.id)}" aria-label="${t.done ? '重新打开' : '已修好'}"></button><div><h3>${esc(t.t)}</h3><p>${t.done ? '完成于 ' + nice(t.done) : '添加于 ' + nice(t.at)}</p></div><button class="text" data-rm="${esc(t.id)}">删除</button></div>`).join('') || '<p class="dim">没有待修项目。修好后点左边的圆圈。</p>');
+  put2($('items'), db.items.map(i => [i, left(i)]).sort((a, b) => a[1].f - b[1].f).map(([i, l]) => `<div class="item"><div class="row"><div class="grow"><h3>${esc(i.name)}</h3><p>${[i.km && `${+i.km} km`, i.mo && `${+i.mo} 个月`].filter(Boolean).join(' 或 ').replace(/^(?=.)/, '每 ') || '未设间隔'}</p></div><button data-today="${esc(i.id)}">今天做了</button></div><div class="bar ${l.cls}"><i style="width:${l.f === 9 ? 0 : Math.max(2, Math.min(100, (1 - l.f) * 100))}%"></i></div><div class="row"><p>${l.t}</p><button class="text" data-edit="${esc(i.id)}">修改</button></div></div>`).join(''));
 }
+// ---- trip charts: touch to read a value ----
+function ticks(lo, hi) { const p = 10 ** Math.floor(Math.log10(hi - lo)), s = [.1, .2, .5, 1, 2, 5].map(m => m * p).find(m => Math.floor(hi / m) - Math.ceil(lo / m) < 4) || p, r = []; for (let x = Math.ceil(lo / s) * s; x <= hi + s * 1e-6; x += s) r.push(+x.toFixed(6)); return { r, d: Math.max(0, -Math.floor(Math.log10(s) + 1e-9)) }; }
+let plots = {}, touch = null;
+const mmss = s => s < 3600 ? `${Math.floor(s / 60)}:${pad(Math.round(s % 60) % 60)}` : `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(Math.round(s % 60) % 60)}`;
 function drawChart() {
-  const t = trip || db.last; if (!t || t.s.length < 2) { $('chart').innerHTML = '<p class="dim">连接约 10 秒后开始有曲线。</p>'; return; }
-  const line = (i, lo, hi, name, u) => { const p = t.s.filter(x => x[i] !== null), W = 320, end = t.s.at(-1)[0] || 1; if (!p.length) return ''; const q = p.map(x => x[i]);
-    return `<p>${name}：${Math.min(...q).toFixed(i === 1 ? 2 : 0)} 到 ${Math.max(...q).toFixed(i === 1 ? 2 : 0)} ${u}</p><svg viewBox="0 0 ${W} 110" preserveAspectRatio="none" role="img" aria-label="${name}曲线"><polyline fill="none" stroke="var(--red)" stroke-width="2" vector-effect="non-scaling-stroke" points="${p.map(x => `${(x[0] / end * W).toFixed(1)},${(105 - (Math.max(lo, Math.min(hi, x[i])) - lo) / (hi - lo) * 100).toFixed(1)}`).join(' ')}"/></svg>`; };
-  $('chart').innerHTML = `<small>${clock(t.start)} 起，${Math.max(1, Math.round((t.end - t.start) / 6e4))} 分钟</small>` + line(1, 11, 15.5, '电压', 'V') + line(2, 0, 130, '水温', '°C');
+  const t = trip || db.last; plots = {};
+  if (!t || !t.s || t.s.length < 2) { $('chart').innerHTML = '<div class="empty">连接约 10 秒后开始有曲线。</div>'; return; }
+  const W = Math.max(280, $('chart').clientWidth), H = 150, L = 46, B = 24, end = t.s[t.s.length - 1][0] || 1;
+  const line = (i, name, u, dg) => { const p = t.s.filter(x => x[i] !== null); if (p.length < 2) return ''; const q = p.map(x => x[i]), a = Math.min(...q), b = Math.max(...q), m = Math.max((b - a) * .1, 3 * 10 ** -dg), lo = a - m, hi = b + m, T = ticks(lo, hi);
+    const X = s => L + s / end * (W - L - 6), Y = y => 6 + (hi - y) / (hi - lo) * (H - B - 10), pts = p.map(x => `${X(x[0]).toFixed(1)} ${Y(x[i]).toFixed(1)}`).join('L'); plots[i] = { p, X, Y, u, dg, W };
+    return `<div class="chart" data-i="${i}"><header><h3>${name}</h3><span>${a.toFixed(dg)} 到 ${b.toFixed(dg)} ${u}</span></header><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}曲线">${T.r.map(y => `<path d="M${L} ${Y(y)}H${W - 6}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(y) + 5}" text-anchor="end">${y.toFixed(T.d)}</text>`).join('')}<path d="M${pts}L${X(p[p.length - 1][0])} ${H - B}L${X(p[0][0])} ${H - B}Z" fill="var(--wash)"/><path d="M${pts}" fill="none" stroke="var(--blue)" stroke-width="2.200" stroke-linejoin="round"/><text x="${L}" y="${H - 5}">0:00</text><text x="${W - 6}" y="${H - 5}" text-anchor="end">${mmss(end)}</text><g class="x"></g></svg><div class="tip" hidden></div></div>`; };
+  $('chart').innerHTML = `<p class="dim">${trip ? '本次' : '最近一次'}：${nice(t.start)}</p><div class="nums">${figures(t)}</div>` + line(1, '电瓶电压', 'V', 2) + line(2, '水温', '°C', 0) + line(3, '转速', '转/分', 0); cross();
+}
+const mins = t => { const m = Math.max(1, Math.round((t.end - t.start) / 6e4)); return m < 60 ? [m, '分钟'] : [`${Math.floor(m / 60)}:${pad(m % 60)}`, '小时']; };
+const volts = t => t.vmin === null || t.vmin === undefined ? '—' : `${(+t.vmin).toFixed(1)}–${(+t.vmax).toFixed(1)}`, heat = t => t.tmax === null || t.tmax === undefined ? '—' : Math.round(t.tmax);
+const figures = t => [[(+t.km).toFixed(1), 'km', '估算距离'], [...mins(t), '时长'], [volts(t), 'V', '运转电压'], [heat(t), '°C', '最高水温']].map(([a, u, n]) => `<div><b>${a}<small>${u}</small></b><span>${n}</span></div>`).join('');
+function cross() {
+  for (const box of $('chart').querySelectorAll('.chart')) { const c = plots[box.dataset.i], g = box.querySelector('.x'), tip = box.querySelector('.tip'); if (touch === null) { g.innerHTML = ''; tip.hidden = true; continue; }
+    const q = c.p.reduce((a, b) => Math.abs(c.X(b[0]) - touch) < Math.abs(c.X(a[0]) - touch) ? b : a), x = c.X(q[0]), y = q[box.dataset.i]; g.innerHTML = `<path d="M${x} 4V126" stroke="var(--dim)"/><circle cx="${x}" cy="${c.Y(y)}" r="6" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>`;
+    tip.hidden = false; tip.textContent = `${mmss(q[0])}  ${y.toFixed(c.dg)} ${c.u}`; const w = tip.offsetWidth; tip.style.left = (x + 12 + w > c.W ? x - w - 12 : x + 12) + 'px'; }
 }
 function drawLog() {
   drawChart();
-  $('trips').innerHTML = db.trips.map(t => `<div class="card"><h3>${clock(t.start)}</h3><p>${Math.max(1, Math.round((t.end - t.start) / 6e4))} 分钟，约 ${(+t.km).toFixed(1)} km</p><small>运转电压 ${t.vmin === null ? '—' : (+t.vmin).toFixed(2) + ' 到 ' + (+t.vmax).toFixed(2)} V，最高水温 ${t.tmax === null ? '—' : Math.round(t.tmax)} °C</small>${t.alerts.length ? `<p>${t.alerts.map(esc).join('、')}</p>` : ''}</div>`).join('') || '<p class="dim">还没有行程记录。</p>';
+  put2($('trips'), db.trips.map(t => `<div class="line"><div><h3>${nice(t.start)}</h3><p>${(+t.km).toFixed(1)} km，${mins(t).join(' ')}，${volts(t)} V，最高 ${heat(t)} °C</p>${t.alerts.length ? `<p>${t.alerts.map(a => `<span class="chip warn" style="margin:4px 5px 0 0">${esc(a)}</span>`).join('')}</p>` : ''}</div></div>`).join('') || '<p class="dim">还没有行程记录，连接后会自动记录。</p>');
 }
 function drawAll() { codeSig = ''; draw(); drawCare(); drawLog(); drawCodes(); }
-function go(p) { page = p; for (const x of ['live', 'codes', 'care', 'log']) $('p-' + x).hidden = x !== p; for (const b of $('nav').children) b.dataset.p === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); drawAll(); scrollTo(0, 0); }
+function go(p) { page = p; for (const [x] of TABS) $('p-' + x).hidden = x !== p; drawAll(); scrollTo(0, 0); }
 
 // ---------- actions ----------
-$('nav').onclick = e => e.target.dataset.p && go(e.target.dataset.p);
+$('nav').onclick = e => btn(e) && go(btn(e).dataset.p);
+for (const n of ['pointerdown', 'pointermove']) $('chart').addEventListener(n, e => { const s = e.target.closest('.chart svg'); if (s) { touch = e.clientX - s.getBoundingClientRect().left; cross(); } });
+for (const n of ['pointerleave', 'pointercancel']) $('chart').addEventListener(n, () => { touch = null; cross(); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => page === 'log' && drawChart(), 150); });
 $('go').onclick = () => { if (state === 'off') run(false); else { want = false; msg = ''; } };
 $('demo').onclick = () => { stash = db; db = JSON.parse(JSON.stringify(db)); run(true); };
 $('mute').onclick = () => { muted = !muted; draw(); };
-$('odosave').onclick = () => { const n = num($('odo').value); if (n === null) return $('odo').focus(); db.odo = n; save(); $('odo').blur(); drawCare(); };
-$('addtodo').onclick = () => { const t = $('newtodo').value.trim(); if (!t) return $('newtodo').focus(); db.todo.push({ id: uid(), t, at: Date.now() }); $('newtodo').value = ''; save(); drawCare(); };
-$('codes').onclick = e => { const c = e.target.dataset.todo; if (!c) return; db.todo.push({ id: uid(), code: c, t: `${c} ${info(c)[0]}`, at: Date.now() }); save(); drawCodes(); };
-$('todo').onclick = e => { const { done, rm } = e.target.dataset, t = db.todo.find(x => x.id === (done || rm)); if (!t) return;
-  if (rm) { if (e.target.textContent === '删除') { e.target.textContent = '确定删除？'; return; } db.todo = db.todo.filter(x => x !== t); } else t.done = t.done ? null : Date.now(); save(); drawCare(); };
+$('odosave').onclick = () => { const n = num($('odo').value); if (n === null) return $('odo').focus(); db.odo = n; save(); $('odo').value = ''; $('odo').blur(); drawCare(); draw(); };
+$('addtodo').onclick = () => { const t = $('newtodo').value.trim(); if (!t) return $('newtodo').focus(); db.todo.push({ id: uid(), t, at: Date.now() }); $('newtodo').value = ''; save(); drawCare(); draw(); };
+$('codes').onclick = e => { const c = btn(e)?.dataset.todo; if (!c) return; db.todo.push({ id: uid(), code: c, t: `${c} ${info(c)[0]}`, at: Date.now() }); save(); drawCodes(); };
+$('todo').onclick = e => { const b = btn(e); if (!b) return; const { done, rm } = b.dataset, t = db.todo.find(x => x.id === (done || rm)); if (!t) return;
+  if (rm) { if (!sure(b)) return; db.todo = db.todo.filter(x => x !== t); } else t.done = t.done ? null : Date.now(); save(); drawCare(); draw(); };
 let editing = null;
-function edit(i) { editing = i; $('f-name').value = i?.name || ''; $('f-km').value = i?.km ?? ''; $('f-mo').value = i?.mo ?? ''; $('f-lkm').value = i?.lkm ?? ''; $('f-ld').value = i?.ld || ''; $('f-del').hidden = !i; $('f-del').textContent = '删除'; $('dlg').showModal(); }
+function edit(i) { editing = i; $('f-name').value = i?.name || ''; $('f-km').value = i?.km ?? ''; $('f-mo').value = i?.mo ?? ''; $('f-lkm').value = i?.lkm ?? ''; $('f-ld').value = i?.ld || ''; $('f-del').hidden = !i; delete $('f-del').dataset.sure; $('f-del').textContent = '删除'; $('dlg').showModal(); }
 $('additem').onclick = () => edit(null);
-$('items').onclick = e => { const { today, edit: ed } = e.target.dataset, i = db.items.find(x => x.id === (today || ed)); if (!i) return; if (ed) return edit(i); i.ld = day(); if (db.odo !== null) i.lkm = Math.round(db.odo); save(); drawCare(); };
+$('items').onclick = e => { const b = btn(e); if (!b) return; const { today, edit: ed } = b.dataset, i = db.items.find(x => x.id === (today || ed)); if (!i) return; if (ed) return edit(i); i.ld = day(); if (db.odo !== null) i.lkm = Math.round(db.odo); save(); drawCare(); draw(); };
 $('form').onsubmit = e => { e.preventDefault(); const i = editing || { id: uid() }; Object.assign(i, { name: $('f-name').value.trim() || '未命名', km: num($('f-km').value) || null, mo: num($('f-mo').value) || null, lkm: num($('f-lkm').value), ld: $('f-ld').value }); if (!editing) db.items.push(i); save(); $('dlg').close(); drawCare(); };
 $('f-cancel').onclick = () => $('dlg').close();
-$('f-del').onclick = e => { if (e.target.textContent === '删除') { e.target.textContent = '确定删除？'; return; } db.items = db.items.filter(x => x !== editing); save(); $('dlg').close(); drawCare(); };
+$('f-del').onclick = e => { if (!sure(e.target)) return; db.items = db.items.filter(x => x !== editing); save(); $('dlg').close(); drawCare(); };
 async function give(text, ok) { $('out').hidden = false; $('out').value = text; $('dorestore').hidden = true; try { await navigator.clipboard.writeText(text); $('copied').textContent = ok; } catch { $('copied').textContent = '没能自动复制，请长按下面的文字手动复制。'; } }
 $('report').onclick = () => {
   const L = [demo ? '【演示数据，不是真实车况】' : '车况报告', `生成时间：${clock(Date.now())}`]; if (db.odo !== null) L.push(`里程：约 ${Math.round(db.odo)} km`);
@@ -460,13 +505,13 @@ $('report').onclick = () => {
   L.push('', `故障码（${cur.t ? clock(cur.t) : '本次未读取'}）：`, ...(all.length ? all.map(([c, s]) => `- ${c}（${s}）${info(c)[0]}`) : [cur.conf && cur.pend ? '- 无' : '- 未读到完整结果']));
   const h = Object.entries(db.codes); if (h.length) L.push('', '出现过的故障码：', ...h.map(([c, x]) => `- ${c}：首次 ${clock(x.first)}，最近 ${clock(x.last)}，${x.n} 次连接中出现` + (x.snap ? `\n  当时数据：${snapText(x)}` : '')));
   for (const [c] of all) { const e = evidence(c); if (e.length) L.push('', `${c} 数据分析：`, ...e.map(([ok, t]) => `- [${ok ? '支持' : ok === 0 ? '不支持' : '不确定'}] ${t}`)); }
-  if (state === 'on') L.push('', '当前读数：', ...[...STRIPS.map(s => [s[0], s[1], s[2], s[7]]), ...SMALL].map(([k, n, u, dp]) => `- ${n}：${show(k, dp)} ${u}`), `- 燃油系统状态：${{ 1: '开环（未达到条件）', 2: '闭环', 4: '开环（负荷或减速）', 8: '开环（系统故障）', 16: '闭环（传感器有故障）' }[get('fuelsys')] || '—'}`);
+  if (state === 'on') L.push('', '当前读数：', ...NAMES().map(([k, n, u, dp]) => `- ${n}：${show(k, dp)} ${u}`), `- 燃油系统状态：${{ 1: '开环（未达到条件）', 2: '闭环', 4: '开环（负荷或减速）', 8: '开环（系统故障）', 16: '闭环（传感器有故障）' }[get('fuelsys')] || '—'}`);
   if (db.trips.length) L.push('', '最近行程：', ...db.trips.slice(0, 5).map(t => `- ${clock(t.start)}：运转电压 ${t.vmin === null ? '—' : t.vmin.toFixed(2) + ' 到 ' + t.vmax.toFixed(2)} V，最高水温 ${t.tmax === null ? '—' : Math.round(t.tmax)} °C`));
   const td = db.todo.filter(t => !t.done); if (td.length) L.push('', '待修：', ...td.map(t => '- ' + t.t));
   give(L.join('\n'), '报告已复制，可以直接粘贴到微信。'); };
 $('backup').onclick = () => give(JSON.stringify(db), '备份已复制，请粘贴到备忘录保存。');
-$('restore').onclick = () => { $('out').hidden = false; $('out').value = ''; $('dorestore').hidden = false; $('copied').textContent = '把备份内容粘贴到下面，再点“恢复”。恢复会覆盖现在的数据。'; $('out').focus(); };
+$('restore').onclick = () => { $('out').hidden = false; $('out').value = ''; $('dorestore').hidden = false; $('copied').textContent = '把备份内容粘贴到下面，再点最下面的“恢复”。会覆盖现在的数据。'; $('out').focus(); };
 $('dorestore').onclick = () => { if (state !== 'off') return $('copied').textContent = '请先断开连接再恢复。'; try { const d = JSON.parse($('out').value); if (!valid(d)) throw 0; db = { ...fresh(), ...d }; save(); $('dorestore').hidden = $('out').hidden = true; drawAll(); $('copied').textContent = '已恢复。'; } catch { $('copied').textContent = '内容不完整或格式不对，没有改动现有数据。'; } };
-go('live');
-}
+buildDials(); go('live');
+})();
 </script></body></html>
