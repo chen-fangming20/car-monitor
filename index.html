@@ -37,7 +37,7 @@ section{max-width:720px;margin:auto}.body{padding:22px max(18px,env(safe-area-in
 nav{position:fixed;z-index:6;inset:auto 0 0;height:var(--nav);display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:0 max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px,env(safe-area-inset-left))}
 nav button{position:relative;flex:1;max-width:170px;display:grid;place-items:center;align-content:center;gap:2px;padding:4px 0;border-radius:0;background:none;color:var(--dim);font-size:13px;font-weight:500}nav button[aria-current]{color:var(--blue);font-weight:650}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}nav i{position:absolute;top:4px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--warn);color:#14171f;font:600 13px/19px var(--num)}
 dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 28px));padding:22px 20px}dialog::backdrop{background:#0008}dialog h2{margin:0 0 12px}label{display:block;font-size:14.5px;color:var(--dim);margin-bottom:12px}label input{color:var(--ink);margin-top:3px;font-size:16px;-webkit-appearance:none;appearance:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.drive .body{display:none}.drive #dash{min-height:calc(100vh - var(--nav));min-height:calc(100dvh - var(--nav));display:flex;flex-direction:column}.drive #cluster{width:100%;margin:auto}.drive #dash h1{font-size:36px}.drive #dash p{font-size:18px}
+.drive .body{display:none}.drive #dash{padding-bottom:10px;min-height:calc(100vh - var(--nav));min-height:calc(100dvh - var(--nav));display:flex;flex-direction:column}.drive #cluster{width:100%;margin:auto}.drive #dash h1{font-size:36px}.drive #dash p{font-size:18px}
 @media (orientation:landscape) and (min-width:560px){#cluster{grid-template-columns:1fr 1.45fr 1fr;align-items:center;max-width:860px;margin-top:0}#cluster #g-rpm{grid-column:2;order:0;max-width:none}#g-temp{order:-1}#cluster svg,#cluster #g-rpm{max-height:calc(100vh - var(--nav) - 88px)}#dash h1,.drive #dash h1{font-size:26px}.drive #dash{padding-top:10px;padding-bottom:8px}.drive #dash p{font-size:15.5px}.drive #dash .row{display:none}}
 @media (orientation:landscape) and (max-height:480px){:root{--nav:calc(46px + env(safe-area-inset-bottom))}nav button{min-height:0;grid-template-columns:auto auto;gap:7px;justify-content:center}nav svg{width:21px;height:21px}nav button:has(i){grid-template-columns:auto auto auto}nav i{position:static}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -45,9 +45,9 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:m
 <div id="alarm" role="alert" hidden></div>
 <section id="p-live"><div id="dash"><h1 id="verdict">未连接</h1><p id="sub"></p><div id="cluster"></div>
 <div class="row"><button id="go" class="main">连接盒子</button><button id="demo">看演示</button><button id="mute" hidden></button></div></div>
-<div class="body"><div id="idle"><h2>连接前</h2><ol class="steps"><li>把盒子插到车上，车打到 ON 档。</li><li>完全退出万车宝，Mac 上的车况监测也要断开。</li><li>点“连接盒子”，在列表里选 AD20 开头的那个。</li></ol><h2>接下来的保养</h2><div id="nextcare"></div></div>
+<div class="body"><div id="health"></div><div id="idle"><h2>连接前</h2><ol class="steps"><li>把盒子插到车上，车打到 ON 档。</li><li>完全退出万车宝，Mac 上的车况监测也要断开。</li><li>点“连接盒子”，在列表里选 AD20 开头的那个。</li></ol><h2>接下来的保养</h2><div id="nextcare"></div></div>
 <div id="busy"><div id="alerts"></div><div id="grid"></div><p class="note">表盘外圈的亮色弧线是一般参考范围，不是你这款车的厂家标准。请保持本页打开、屏幕亮着，否则会停止监测。</p></div></div></section>
-<section id="p-codes" hidden><div class="body"><h1>故障</h1><p id="codeinfo" class="dim"></p><div id="codes" style="margin-top:16px"></div>
+<section id="p-codes" hidden><div class="body"><h1>诊断</h1><p id="codeinfo" class="dim"></p><div id="codes" style="margin-top:16px"></div>
 <h2>出现过的故障码</h2><div id="hist"></div><p class="note">本 App 只读取，不会清除故障码。先修好再让修理店清码，否则证据会丢失。</p></div></section>
 <section id="p-care" hidden><div class="body"><h1 style="margin-bottom:16px">保养</h1><div class="odo"><div id="wheels" role="img"></div><p>当前里程。连接时按车速估算累加，请隔段时间校正。</p><div class="row"><input id="odo" class="grow" inputmode="numeric" placeholder="照仪表盘填写" aria-label="当前里程，单位 km"><button id="odosave">校正</button></div></div>
 <h2>待修</h2><div id="todo"></div><div class="row" style="margin-top:8px"><input id="newtodo" class="grow" placeholder="例如：右后轮异响" aria-label="新的待修项目"><button id="addtodo">添加</button></div>
@@ -61,7 +61,8 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:m
 <label>上次保养里程（km）<input id="f-lkm" inputmode="numeric"></label><label>上次保养日期<input id="f-ld" type="date"></label>
 <div class="row"><button type="button" class="text" id="f-del">删除</button><span class="grow"></span><button type="button" id="f-cancel">取消</button><button class="main">保存</button></div></form></dialog>
 <script>
-// AD20 dongle protocol. Read-only: only OBD modes 01, 03 and 07 can be sent.
+// AD20 dongle protocol. Read-only: OBD modes 01 02 03 06 07 09 0A, and service 22 for the identification
+// entries in DIDS. Clearing codes (04), actuator tests, coding and flashing cannot be sent.
 // Frame: AA(out)/55(in) seq len 60 body xor; escapes hdr->hdr+1,02  hdr+1->hdr+1,01
 const AD20 = (() => {
   const U = n => `6e4000${n}-b5a3-f393-e0a9-e50e24dcca9e`;
@@ -71,7 +72,7 @@ const AD20 = (() => {
   // CAN 500k, ask 7DF, listen to 7E8: byte for byte what the official app sends
   const SETUP = ['010c0e001300020007a1201002110212000007e00000000f01000600000500020400c80300500700',
     '010314081530000000000000001301', '010310021102120000' + '07e800000000'].map(hex);
-  const SAFE = [1, 3, 7];
+  const SAFE = [1, 2, 3, 6, 7, 9, 0x0A], DIDS = [0xF190, 0xF187, 0xF189, 0xF191, 0xF197, 0xF19E, 0xF1AD];
   const starts = (b, p, at = 0) => p.every((c, i) => b[at + i] === c);
   function encode(seq, body, h = 0xAA) {
     const raw = [seq & 255, body.length, 0x60, ...body]; raw.push(xor(raw));
@@ -128,13 +129,20 @@ const AD20 = (() => {
       for (const s of SETUP) if (!await this.cmd([...s], [0x0B, 0x60, 1, 1])) throw Error('盒子初始化失败，请重试');
     }
     async volts() { const b = await this.cmd([2, 1, 0x80], [2, 1, 0x80]); return b && (b[3] * 256 + b[4]) / 1000; }
-    async obd(mode, pid) {                                      // null = no reply, never "zero"
+    async obd(mode, pid, ms, frame) {                           // null = no reply, never "zero"
       if (!SAFE.includes(mode)) throw Error('只读：拒绝模式 ' + mode);
-      const p = pid === undefined ? [mode] : [mode, pid], head = [mode + 0x40, ...p.slice(1)];
-      const can = b => b[0] === 0x0A && b[3] === 7 && b[4] === 0xE8;
-      await this.send([9, 11, 8, 7, 0xDF, p.length, ...p, ...Array(7 - p.length).fill(0)]);
-      const b = await this.wait(b => can(b) && (b[5] < 8 ? starts(b, head, 6) : b[5] >> 4 === 1 && starts(b, head, 7)));
-      if (!b) return null;
+      return this.ask(0xDF, [mode, pid, frame].filter(x => x !== undefined), ms);
+    }
+    async ident(did, ms = 1000) {
+      if (!DIDS.includes(did)) throw Error('只读：拒绝项目 ' + did);
+      return this.ask(0xE0, [0x22, did >> 8, did & 255], ms);
+    }
+    async ask(to, p, ms) {
+      const head = [p[0] + 0x40, ...p.slice(1)], can = b => b[0] === 0x0A && b[3] === 7 && b[4] === 0xE8;
+      const refused = b => b[5] === 3 && b[6] === 0x7F && b[7] === p[0] && b[8] !== 0x78;       // "not supported"
+      await this.send([9, 11, 8, 7, to, p.length, ...p, ...Array(7 - p.length).fill(0)]);
+      const b = await this.wait(b => can(b) && (refused(b) || (b[5] < 8 ? starts(b, head, 6) : b[5] >> 4 === 1 && starts(b, head, 7))), ms);
+      if (!b || refused(b)) return null;
       if (b[5] < 8) return b.slice(6 + head.length, 6 + b[5]);
       const n = (b[5] & 15) << 8 | b[6]; let buf = b.slice(7, 13), sn = 1;
       while (buf.length < n) {
@@ -156,6 +164,226 @@ const AD20 = (() => {
     }
   }
   return { SERVICE, WRITE, NOTIFY, encode, Decoder, Client };
+})();
+</script><script>
+// 车况监测 diagnosis, shared by the Mac and phone apps. Pure functions: facts in, findings out. Nothing leaves the device.
+// Thresholds marked VW come from Volkswagen's public OBD books for the 3.6 VR6 and EA888 engines (static.nhtsa.gov MC-10074008,
+// MC-10119359) and SSP 606/823603. There is no public workshop data for the 2.5 V6 TSI, so these are sibling values.
+var DIAG = (function () {
+'use strict';
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const f1 = x => (Math.abs(x) < .05 ? 0 : x).toFixed(1).replace('-', '−'), f2 = x => (Math.abs(x) < .005 ? 0 : x).toFixed(2).replace('-', '−'), f0 = x => String(Math.round(x)).replace('-', '−');
+const median = a => { const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
+
+// ================= who is this car =================
+const WMI = { LFV: ['大众、奥迪或捷达', '一汽-大众'], LSV: ['大众、斯柯达或奥迪', '上汽大众'], HVW: ['大众', '大众安徽'], WV3: ['大众商用车', '德国'], WUA: ['奥迪', '德国'], WVW: ['大众', '德国'], WVG: ['大众 SUV', '德国'], WV1: ['大众商用车', '德国'], WV2: ['大众商用车', '德国'], '3VW': ['大众', '墨西哥'], '1V2': ['大众 SUV', '美国'], '1VW': ['大众', '美国'], '3VV': ['大众 SUV', '墨西哥'], WAU: ['奥迪', '德国'], WA1: ['奥迪 SUV', '德国'], TRU: ['奥迪', '匈牙利'], TMB: ['斯柯达', '捷克'], VSS: ['西雅特', '西班牙'], WP0: ['保时捷', '德国'], WP1: ['保时捷 SUV', '德国'],
+  LBV: ['宝马', '华晨宝马'], WBA: ['宝马', '德国'], LE4: ['奔驰', '北京奔驰'], WDD: ['奔驰', '德国'], LFM: ['丰田', '一汽丰田'], LVG: ['丰田', '广汽丰田'], LHG: ['本田', '广汽本田'], LVH: ['本田', '东风本田'], LGB: ['日产', '东风日产'], LSG: ['别克、雪佛兰或凯迪拉克', '上汽通用'], LVS: ['福特', '长安福特'], LBE: ['现代', '北京现代'], LGX: ['比亚迪', '比亚迪'], LC0: ['比亚迪', '比亚迪'], LB3: ['吉利', '吉利'], LGW: ['长城', '长城'], LS5: ['长安', '长安'] };
+const YEARS = 'ABCDEFGHJKLMNPRSTVWXY123456789';
+// VIN positions 7-8, sampled from public parts listings: likely, never certain, so the owner can correct it
+const MODELS = { LFV: { '1J': '宝来或高尔夫（4 代）', 15: '宝来', '1K': '速腾', BU: '速腾', '3C': '迈腾或 CC', '3H': 'CC', '5G': '高尔夫 7', '0S': '高尔夫·嘉旅', '5N': '探岳', A1: '探歌', C1: '探影', '0V': '揽境', CX: '揽巡', '1G': '捷达', BS: '捷达', E6: 'ID.4 CROZZ' },
+  LSV: { 18: '朗逸', '0C': '朗逸', BM: '凌渡', DM: '凌渡 L', '5N': '途观', '0T': '途观 L 或途观 X', CA: '途昂或途昂 X', '9F': '帕萨特领驭', A4: '帕萨特', C4: '帕萨特', B2: '途岳', C1: '途铠', C6: '威然', '1T': '途安', '0R': '途安 L', '9J': 'Polo', '6R': 'Polo', AW: 'Polo', '3E': '辉昂', BR: '桑塔纳', '5L': '斯柯达 Yeti', '0F': '斯柯达晶锐', '3T': '斯柯达速派', '5E': '斯柯达明锐' },
+  WV: { '1K': '高尔夫（5 或 6 代）', AU: '高尔夫 7', '3C': '帕萨特', '5N': '途观', AX: '途观', '7L': '途锐', '7P': '途锐' } };
+function vin(v) {
+  v = String(v || '').toUpperCase(); if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) return null;
+  const val = c => /\d/.test(c) ? +c : { A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, J: 1, K: 2, L: 3, M: 4, N: 5, P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9 }[c];
+  const sum = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2].reduce((s, k, i) => s + k * val(v[i]), 0) % 11, ok = (sum === 10 ? 'X' : String(sum)) === v[8];
+  const i = YEARS.indexOf(v[9]), now = new Date().getFullYear() + 1; let year = i < 0 ? null : 1980 + i; while (year && year + 30 <= now) year += 30;
+  const m = WMI[v.slice(0, 3)], vw = /^(LFV|LSV|HVW|WV|1V|3V|WA|WUA|TRU|TMB|VSS)/.test(v), cn = v[0] === 'L', t = MODELS[v.slice(0, 3)] || MODELS[v.slice(0, 2)], model = t && t[v.slice(6, 8)] || null;
+  return { vin: v, cn, brand: model && cn ? (/^斯柯达/.test(model) ? '' : '大众') : m ? (model ? m[0].replace(' SUV', '') : m[0]) : '未收录的厂家', maker: m ? m[1] : v.slice(0, 3), year, ok, vw, model, code: vw ? v.slice(6, 8) : '' };
+}
+// engine from the engine computer's own name first; airflow only as a cross-check
+function engine(F) {
+  const t = `${F.car.engine || ''} ${F.car.ecu || ''}`, m = /(\d[.,]\d)\s*l?/i.exec(t), cyl = /[VRWL](\d{1,2})\b/i.exec(t), names = Object.keys(F.hist || {}).concat(F.codes.conf, F.codes.pend), high = Math.max(0, ...names.map(c => +(/^P03(0[1-9]|1[0-2])$/.exec(c) || [])[1] || 0)), mis = misfires(F);
+  const e = { disp: m ? parseFloat(m[1].replace(',', '.')) : null, cyl: cyl ? +cyl[1] : null, name: (F.car.engine || '').trim(), how: '' }; if (e.disp || e.cyl) e.how = '发动机电脑提供';
+  if (!e.cyl && mis.list.length > 2) { e.cyl = mis.list.length; e.how = '按各缸自检记录推断'; }
+  if (!e.cyl && high > 4) { e.cyl = 6; e.how = `按出现过第 ${high} 缸的故障码推断`; }
+  const d4 = /^LFV([1-6])/.exec(F.car.vin || ''); if (!e.disp && d4) e.vinDisp = { 2: '1.4 到 1.6 L', 3: '1.8 到 2.0 L', 5: '2.5 L', 6: '3.0 到 3.2 L' }[d4[1]];
+  const b = ['drive', 'rev', 'idle', 'cold'].map(k => F.cond[k]).find(c => c && c.absload && c.maf && c.rpm && c.absload.n > 4); // SAE absolute load: air per stroke / (1.184 g/L x displacement)
+  if (b && b.absload.avg > 5) { const L = b.maf.avg * 120 / b.rpm.avg / 1.184 / (b.absload.avg / 100); if (L > .8 && L < 7) e.est = L; }
+  return e;
+}
+function misfires(F) {
+  const list = []; for (const m of (F.mon && F.mon.list) || []) if (m.mid >= 0xA2 && m.mid <= 0xAD && (m.tid === 0x0B || m.tid === 0x0C)) { const c = m.mid - 0xA1; let r = list.find(x => x.c === c); if (!r) list.push(r = { c, now: 0, avg: 0 }); r[m.tid === 0x0C ? 'now' : 'avg'] = m.v; }
+  const total = list.reduce((s, x) => s + x.now + x.avg, 0), top = [...list].sort((a, b) => b.now + b.avg - a.now - a.avg)[0]; return { list, total, top: total > 4 ? top : null, share: total ? (top.now + top.avg) / total : 0 };
+}
+
+// ================= what the data shows, once =================
+const FRONT = /^P(2626|2627|2628|013[0-5]|003[0-2]|219[56]|2237|2243|2251)$/, MIS = /^P03(0\d|1[0-2])$/;
+function look(F) {
+  const c = F.cond || {}, s = (b, k, n = 5) => c[b] && c[b][k] && c[b][k].n >= n ? c[b][k] : null, all = [...new Set([...F.codes.conf, ...F.codes.pend, ...(F.codes.perm || [])])], run = ['cold', 'idle', 'rev', 'drive', 'load'];
+  const join = (k, bs, n = 5) => { const q = bs.map(b => c[b] && c[b][k]).filter(Boolean), N = q.reduce((t, x) => t + x.n, 0); return N < n ? null : { n: N, avg: q.reduce((t, x) => t + x.avg * x.n, 0) / N, lo: Math.min(...q.map(x => x.lo)), hi: Math.max(...q.map(x => x.hi)) }; };
+  const x = { F, s, join, all, has: r => all.some(q => r.test(q)), run, mis: misfires(F), eng: engine(F), note: k => !!(F.notes || {})[k] };
+  const fz = F.freeze && F.freeze.v || {}; x.fs = F.now.fuelsys ?? (join('fuelsys', run, 1) || {}).hi ?? fz.fuelsys ?? null;
+  x.volt = join('volt', run, 20); x.ma = join('o2ma', run, 8); x.stuck = x.ma ? x.ma.hi - x.ma.lo < .01 : null; x.rear = join('o2b', ['idle', 'rev', 'drive', 'load'], 8);
+  const trim = b => { const l = s(b, 'ltft', 3), t = s(b, 'stft', 3); return l ? l.avg + (t ? t.avg : 0) : null; }; x.idleTrim = trim('idle'); x.driveTrim = trim('drive') ?? trim('load');
+  x.frozen = x.fs === 8 || (x.idleTrim === 0 && x.driveTrim === 0); if (x.frozen) x.idleTrim = x.driveTrim = null;                                // trims mean nothing while the computer is not correcting
+  x.lowV = x.volt ? x.volt.lo < 12.2 : null; x.leak = x.idleTrim === null || x.driveTrim === null ? null : x.idleTrim > 6 && x.idleTrim - x.driveTrim > 4; x.starve = x.driveTrim === null ? null : x.driveTrim > 10 && x.driveTrim >= (x.idleTrim ?? 0);
+  x.repeat = code => ((F.hist || {})[code] || {}).n || 0; return x;
+}
+
+// ================= health of each system =================
+const SYS = [['power', '供电'], ['cool', '冷却'], ['air', '进气与增压'], ['fuel', '燃油供给'], ['fire', '点火与平稳'], ['o2', '氧传感器'], ['emis', '排放自检']];
+const sysOf = c => FRONT.test(c) || /^P01[34]\d|^P003|^P2270|^P2271/.test(c) ? 'o2' : MIS.test(c) || /^P03[2-6]|^P001|^P050|^P035/.test(c) ? 'fire' : /^P0(17|08|19|20|62|25)|^P2(17[78]|18[78]|293)|^P129/.test(c) ? 'fuel' : /^P0(12[58]|11[5-9])|^P2181/.test(c) ? 'cool' : /^P0(10|11|12|22|23|24|29)|^P2(015|563|1)/.test(c) ? 'air' : /^P056|^U3/.test(c) ? 'power' : 'emis';
+function health(x) {
+  const { F, s, join, run } = x, R = {}, add = (id, lv, t) => { const r = R[id] ??= { lv: null, items: [] }; r.items.push([lv, t]); if (lv !== null) r.lv = Math.max(r.lv ?? 0, lv); }, need = {};
+  // supply
+  const key = s('key', 'volt', 10), ts = (F.tests || [])[0], V = x.volt;
+  if (ts) { const age = Date.now() / 1000 - ts.t < 30 * 86400 ? '' : '（一个月前的测试）'; add('power', ts.rest < 11.8 || ts.low < 9.6 ? 1 : 0, `启动测试${age}：熄火 ${f2(ts.rest)} V，启动最低 ${f2(ts.low)} V，启动后 ${f2(ts.after)} V`); }
+  if (key) add('power', key.avg < 11.5 ? 2 : key.avg < 11.9 ? 1 : 0, `ON 档未启动时 ${f2(key.avg)} V${key.avg < 11.9 ? '，偏低，电瓶可能亏电或老化' : ''}`);
+  if (V) { if (V.hi > 15.2) add('power', 2, `充电电压最高 ${f2(V.hi)} V，过高`); else if (V.hi >= 13.5) add('power', V.lo < 12.2 ? 1 : 0, `运转电压 ${f2(V.lo)} 到 ${f2(V.hi)} V。能升到 13.5 V 以上，说明发电机能发电${V.lo < 12.2 ? '，但中途掉得偏低' : '；中间偏低可能是智能充电'}`); else if (V.n > 150) add('power', 1, `运转了一段时间，电压一直没超过 ${f2(V.hi)} V，请带负载检测发电机和电瓶`); else add('power', null, `运转电压 ${f2(V.lo)} 到 ${f2(V.hi)} V，偏低，但运转时间太短，还不能判断发电机`);
+    const a = join('volt', ['idle', 'cold'], 10), b = join('ecuv', ['idle', 'cold'], 3); if (a && b && a.avg - b.avg > .5) add('power', 1, `诊断口比发动机电脑高 ${f2(a.avg - b.avg)} V，电脑的供电线或搭铁可能有压降`); } else need.power = '启动发动机，运转 1 分钟';
+  // cooling: VW mapped cooling runs 85-107 °C, fail-safe element opens at 113 °C
+  const T = join('temp', run, 5);
+  if (T) { if (T.hi >= 118) add('cool', 2, `水温到过 ${f0(T.hi)} °C，过热`); else if (T.hi >= 113) add('cool', 1, `水温到过 ${f0(T.hi)} °C，偏高`); const h = join('temp', ['drive', 'load'], 20);
+    if (F.ran > 1200 && T.hi < 74) add('cool', 1, `运转 ${f0(F.ran / 60)} 分钟，水温最高只有 ${f0(T.hi)} °C，节温器可能常开`); else if (h && T.hi >= 80 && T.hi < 113) add('cool', 0, `行驶水温平均 ${f0(h.avg)} °C，最高 ${f0(T.hi)} °C，在大众常见的 85 到 107 °C 附近`); else if (T.hi < 113 && T.hi >= 80) add('cool', 0, `能升到 ${f0(T.hi)} °C，目前没有过热`); }
+  if (F.warm) add('cool', F.warm[1] > 1200 ? 1 : 0, `从 ${f0(F.warm[0])} °C 升到 80 °C 用了 ${f0(F.warm[1] / 60)} 分钟${F.warm[1] > 1200 ? '，偏慢，请留意节温器和冷却液' : ''}`); if (!R.cool || R.cool.lv === null) need.cool = '热车后再行驶 10 分钟';
+  // air: MAP must equal barometric pressure with the engine off (VW: +23 / -13 kPa)
+  const m = s('key', 'map', 2), ba = join('baro', ['key', ...run], 1), im = s('idle', 'map', 5), ia = s('idle', 'maf', 5);
+  if (m && ba) { const d = m.avg - ba.avg; add('air', d > 23 || d < -13 ? 2 : 0, `未启动时进气压力与大气压相差 ${f0(d)} kPa${d > 23 || d < -13 ? '，压力传感器读数不可信' : '，传感器读数可信'}`); }
+  if (im && ia) { const L = x.eng.disp || x.eng.est; add('air', L && (ia.avg / L > 2.6 || ia.avg / L < .6) ? 1 : 0, `热车怠速：进气压力 ${f0(im.avg)} kPa，空气流量 ${f2(ia.avg)} g/s${L ? `，每升排量 ${f1(ia.avg / L)} g/s（经验值约 1）` : ''}`); }
+  const bo = s('load', 'boost', 3) || s('drive', 'boost', 3); if (bo) add('air', null, `增压压力最高读到 ${f0(bo.hi)} kPa。没有这款车的目标值，暂不判断好坏`); if (!R.air || R.air.lv === null) need.air = '热车后怠速 1 分钟';
+  // fuel
+  x.byO2 = x.fs === 8 && x.has(FRONT); if (x.fs === 8) add('fuel', x.byO2 ? 1 : 2, x.byO2 ? '混合气修正已停用，与前氧传感器故障一致。修好前氧后，才能判断供油好坏' : '发动机电脑因故障停用了混合气修正，按固定数据喷油'); else if (x.fs === 16) add('fuel', 1, '混合气在修正，但电脑认为有氧传感器故障');
+  if (x.idleTrim !== null) add('fuel', Math.abs(x.idleTrim) > 10 ? 2 : Math.abs(x.idleTrim) > 6 ? 1 : 0, `怠速燃油修正合计 ${f1(x.idleTrim)}%（大众 3.6 的限值是 ±6%）`); if (x.driveTrim !== null) add('fuel', Math.abs(x.driveTrim) > 20 ? 2 : Math.abs(x.driveTrim) > 10 ? 1 : 0, `行驶燃油修正合计 ${f1(x.driveTrim)}%（一般在 ±10% 内）`);
+  if (x.leak) add('fuel', 1, '怠速修正高、行驶时恢复，像是进气漏气'); if (x.starve) add('fuel', 1, '负荷越大修正越高，像是供油不足或空气流量计偏低');
+  const ra = join('rail', ['drive', 'load'], 3); if (ra) add('fuel', ra.lo < 3 ? 1 : 0, `行驶时燃油轨压力 ${f1(ra.lo)} 到 ${f1(ra.hi)} MPa${ra.lo < 3 ? '，最低值偏低，请查供油' : ''}`); if (x.fs === null || (x.idleTrim === null && x.fs !== 8 && x.fs !== 16)) need.fuel = '热车怠速 1 分钟，再行驶几分钟';
+  // ignition and smoothness
+  if (x.mis.list.length) add('fire', x.mis.top ? (x.mis.top.now + x.mis.top.avg > 20 ? 2 : 1) : 0, x.mis.top ? `车辆自检记录到失火，${x.mis.share > .6 ? `主要集中在第 ${x.mis.top.c} 缸` : '分布在多个缸'}（最近一次行程共 ${x.mis.list.reduce((s, q) => s + q.now, 0)} 次）` : '车辆自检没有记录到明显失火');
+  const ir = s('idle', 'rpm', 15); if (ir) add('fire', ir.sd > 60 ? 1 : 0, `热车怠速平均 ${f0(ir.avg)} 转${ir.sd === null ? '' : `，波动 ±${f0(ir.sd)} 转${ir.sd > 60 ? '，不够稳' : ''}`}`); if (!R.fire || R.fire.lv === null) need.fire = '热车怠速 1 分钟';
+  // oxygen sensors
+  if (x.stuck !== null) add('o2', x.stuck ? 2 : 0, x.stuck ? `前氧电流一直停在 ${f2(x.ma.hi)} mA，不像真实信号` : `前氧电流在 ${f2(x.ma.lo)} 到 ${f2(x.ma.hi)} mA 之间变化，信号是活的`);
+  if (x.rear) add('o2', x.rear.hi > 1.08 ? 2 : x.rear.hi - x.rear.lo < .05 && x.rear.n > 40 ? 1 : 0, `后氧电压 ${f2(x.rear.lo)} 到 ${f2(x.rear.hi)} V${x.rear.hi > 1.08 ? '，超过大众 1.08 V 的限值' : x.rear.hi - x.rear.lo < .05 && x.rear.n > 40 ? '，几乎不动，修好前氧后再看' : ''}`); if (x.stuck === null) need.o2 = '启动后运转 2 分钟';
+  // the car's own self-tests
+  const sg = (v, u) => u >= 0x80 && v > 32767 ? v - 65536 : v, bad = ((F.mon && F.mon.list) || []).filter(q => !(q.mid >= 0xA1 && q.mid <= 0xAD) && (q.v || q.lo || q.hi) && (sg(q.v, q.unit) < sg(q.lo, q.unit) || sg(q.v, q.unit) > sg(q.hi, q.unit))), nm = q => q < 0x11 ? '氧传感器' : q === 0x21 || q === 0x22 ? '三元催化器' : q >= 0x31 && q <= 0x38 ? '废气再循环或气门正时' : q >= 0x39 && q <= 0x3D ? '燃油蒸汽系统' : q >= 0x41 && q <= 0x50 ? '氧传感器加热' : q >= 0x81 && q <= 0x84 ? '燃油系统' : q === 0x85 || q === 0x86 ? '增压控制' : `编号 ${q.toString(16).toUpperCase()}`;
+  if (F.mon) { if (bad.length) add('emis', 1, `有 ${bad.length} 项车辆自检没通过：${[...new Set(bad.map(q => nm(q.mid)))].join('、')}`); else if (F.mon.list.some(q => q.mid < 0xA1 && (q.v || q.lo || q.hi))) add('emis', 0, '已完成的车辆自检都在限值内'); }
+  const rd = readiness(F.ready); if (rd) { if (rd.left.length) add('emis', null, `还有 ${rd.left.length} 项自检没跑完：${rd.left.join('、')}。清码后需要正常行驶几天`); else add('emis', 0, '排放自检已全部完成'); if (rd.mil) add('emis', 2, '发动机故障灯亮着'); } if (!R.emis || R.emis.lv === null) need.emis = '正常行驶几天，让车辆自检跑完';
+  for (const c of x.all) add(sysOf(c), F.codes.conf.includes(c) ? 2 : 1, `${F.codes.conf.includes(c) ? '已确认' : '待定'}故障码 ${c}：${about(c).t}`);
+  return SYS.map(([id, name]) => { const r = R[id] || { lv: null, items: [] }; r.items.sort((a, b) => (b[0] ?? -1) - (a[0] ?? -1)); return { id, name, lv: r.lv, items: r.items, need: r.lv === null || (need[id] && r.lv === 0) ? need[id] || '连接后再运转几分钟' : need[id] || '' }; });
+}
+function readiness(r) { if (!r) return null; const [a, b, c, d] = r, left = []; [[0, '失火'], [1, '燃油系统'], [2, '综合部件']].forEach(([i, n]) => { if (b >> i & 1 && b >> (i + 4) & 1) left.push(n); }); ['三元催化器', '催化器加热', '燃油蒸汽', '二次空气', '颗粒捕集器', '氧传感器', '氧传感器加热', '废气再循环或气门正时'].forEach((n, i) => { if (c >> i & 1 && d >> i & 1) left.push(n); }); return { mil: a >> 7, left }; }
+
+// ================= from a fault code to its likely causes =================
+// cause: [name, starting weight, [[test, factor, what the data says, factor if false, text if false], ...]]
+const K = [];
+const code = (re, t, causes, steps, done) => K.push({ re, t, causes, steps, done });
+const COMP = x => x.has(/^P22(37|43|51)$/), HEAT = x => x.has(/^P(0135|003[0-2])$/), NOTE = k => x => x.note(k) || null;
+const lowV = [x => x.lowV, 1.8, x => `运转电压低到过 ${x.volt ? f2(x.volt.lo) : ''} V，低电压会引起误报`];
+code(/^P2626$/, '前氧传感器泵电流微调电路断路', [
+  ['前氧传感器本身（内部微调电阻断开）', 55, [[COMP, .5, '同时有前氧其他线路的故障码，不只是微调线的问题', 1.25, '没有同时出现 P2237、P2243、P2251，问题集中在微调这一条线'], [x => x.repeat('P2626') > 2 || null, 1.3, x => `已在 ${x.repeat('P2626')} 次连接中出现，反复出现，不像偶发误报`], [NOTE('o2swap'), .6, '氧传感器换过']]],
+  ['前氧传感器插头（进水、氧化、退针）', 25, [[COMP, 2.5, '几条线同时报故障，像插头接触不良'], [NOTE('wash'), 2.2, '涉过水或洗过发动机舱'], [NOTE('o2swap'), 2, '换过氧传感器，插头没插好或型号不对的可能变大']]],
+  ['插头到发动机电脑之间的线束', 15, [[COMP, 1.6, '几条线同时报故障，线束受损也说得通'], [NOTE('exhaust'), 2.2, '动过排气系统，附近线束可能被拉扯或烫伤'], [x => x.has(MIS) || null, 1.3, '同时有失火故障，两者的共同点可能是线束或搭铁']]],
+  ['发动机电脑或供电', 5, [lowV]]],
+  ['熄火并等排气管冷却后，拔下前氧传感器插头，看有没有水迹、绿锈、退针', '断电后量传感器一侧的微调电阻：一般在 30 到 300 Ω，量到断路就是传感器坏了', '量插头微调脚到发动机电脑的线是否导通、有没有搭铁', '传感器断路才换传感器，按零件号买，不要剪掉原插头'], '修好后 P2626 不再出现，短期燃油修正开始跳动，前氧电流随油门变化');
+code(/^P(2237|2243|2251)$/, '前氧传感器信号线路断路', [['前氧传感器插头', 40, [[NOTE('wash'), 1.8, '涉过水或洗过发动机舱']]], ['前氧传感器线束', 30, [[NOTE('exhaust'), 2, '动过排气系统']]], ['前氧传感器本身', 28, [[x => x.stuck, 1.3, '前氧信号固定不动']]], ['发动机电脑', 2, [lowV]]], ['检查插头和针脚', '量各线到发动机电脑的导通', '线路正常再换传感器'], '前氧电流恢复变化');
+code(/^P(0135|0030|0031|0032)$/, '前氧传感器加热故障', [['前氧传感器加热丝', 55, []], ['加热供电保险或继电器', 20, [[x => x.has(/^P0141$/) || null, 2.5, '前后氧传感器加热同时报故障，像共用的供电']]], ['插头或线束', 23, [[NOTE('wash'), 1.6, '涉过水或洗过发动机舱']]], ['发动机电脑', 2, [lowV]]], ['查加热电路保险', '量加热丝电阻，冷态大约几欧姆，断路就换', '量插头处有没有 12 V 供电'], '自检里的“氧传感器加热”通过');
+code(/^P(0130|0131|0132|0133|0134)$/, '前氧传感器信号异常', [['前氧传感器老化或损坏', 50, [[x => x.stuck, 1.6, '前氧电流固定不动', .6, '前氧电流仍在变化']]], ['插头或线束', 25, []], ['排气漏气', 15, [[NOTE('exhaust'), 2.5, '动过排气系统']]], ['加热不足', 10, [[HEAT, 4, '同时有加热故障码']]]], ['查插头和线束', '查前氧附近有没有漏气痕迹', '看信号能不能随油门变化，不能再换传感器'], '前氧信号随油门快速变化');
+code(/^P219[56]$/, '前氧传感器读数偏移', [['排气漏气', 40, [[NOTE('exhaust'), 2, '动过排气系统']]], ['前氧传感器偏差', 40, [[x => x.stuck, 1.6, '前氧信号固定不动']]], ['混合气确实偏离', 20, [[x => x.leak || x.starve || null, 2.5, '燃油修正也显示混合气偏离']]]], ['先查排气漏气', '对比燃油修正', '最后换前氧传感器'], '前后氧读数一致');
+code(/^P(0141|0036|0037|0038|0136|0137|0138|0139|0140|2270|2271)$/, '后氧传感器故障', [['后氧传感器本身', 50, []], ['插头、线束或保险', 30, [[x => x.has(/^P0135$/) || null, 2, '前后氧同时报故障，先查共用的保险']]], ['排气漏气', 20, [[NOTE('exhaust'), 2, '动过排气系统']]]], ['查保险和插头', '查排气漏气', '再换后氧传感器'], '后氧电压恢复正常变化');
+const ONE = n => x => x.mis.list.length ? !!(x.mis.top && x.mis.top.c === n && x.mis.share > .6) : null;
+code(/^P03(0[1-9]|1[0-2])$/, n => `第 ${n} 缸失火`, n => [
+  [`第 ${n} 缸的火花塞或点火线圈`, 50, [[ONE(n), 1.3, `自检记录的失火集中在第 ${n} 缸，说明问题就在这一缸`, .8, `自检记录没有集中在第 ${n} 缸`], [NOTE('plug'), 1.8, '火花塞已到更换里程'], [x => (x.F.freeze && MIS.test(x.F.freeze.code) && x.F.freeze.v.load > 60) || null, 1.5, '故障发生在大负荷时，更像点火问题']]],
+  [`第 ${n} 缸的喷油嘴`, 20, [[x => (x.F.freeze && MIS.test(x.F.freeze.code) && x.F.freeze.v.load < 35) || null, 1.5, '故障发生在小负荷时，喷油嘴和漏气的可能变大'], [NOTE('smell'), 1.6, '有汽油味或冒黑烟']]],
+  ['进气门积碳', 10, [[x => (x.F.freeze && MIS.test(x.F.freeze.code) && x.F.freeze.v.temp < 50) || NOTE('hard')(x), 2.2, '冷车时更明显，符合积碳的特点']]],
+  [`第 ${n} 缸压缩压力不足`, 10, [[NOTE('oil'), 1.8, '烧机油或冒蓝烟'], [NOTE('coolant'), 1.8, '冷却液变少，要排除缸垫漏水']]],
+  ['线束、搭铁或供电', 6, [[x => x.has(/^P2(626|237|243|251)$/) || null, 1.8, '同时有氧传感器线路故障，两者可能共用线束或搭铁'], lowV, [NOTE('batt'), 1.6, '电瓶最近亏过电']]],
+  ['发动机电脑误判', 4, [[x => !x.note('shake') && x.mis.list.length && !x.mis.top || null, 3, '没有感觉到抖动，自检也没有记录到失火'], [NOTE('shake'), .3, '你能感觉到抖动，不是误判']]]],
+  n => [`把第 ${n} 缸的点火线圈和火花塞与另一缸对调，开几天看故障码是不是跟着换缸。跟着走就换那个零件`, '不跟着走，再查喷油嘴', '仍然没有结果，测缸压和气门积碳', '问大众店发动机电脑有没有新版软件。同系列 3.6 发动机有过误报失火、靠升级解决的公告'], '失火次数不再增加，怠速平稳');
+code(/^P0300$/, '多个气缸随机失火', [['进气漏气或曲轴箱通风阀', 28, [[x => x.leak, 2.5, '怠速燃油修正高、行驶恢复，符合漏气', .5, '燃油修正不像漏气']]], ['火花塞整体老化', 27, [[NOTE('plug'), 2, '火花塞已到更换里程']]], ['燃油压力不足或油品', 20, [[x => x.starve, 2.5, '负荷越大修正越高，符合供油不足', .7, '燃油修正不像供油不足'], [x => x.has(/^P(0087|2293)$/) || null, 3, '同时有燃油压力故障码']]], ['供电电压低', 10, [lowV, [NOTE('batt'), 1.6, '电瓶最近亏过电']]], ['气门正时', 8, [[x => x.has(/^P00(11|16)|^P0341/) || null, 5, '同时有正时故障码']]], ['混合气按固定数据运行', 7, [[x => x.fs === 8 || null, 2, '混合气修正已停用，会加重抖动']]]], ['先处理其他故障码', '烟雾法查漏气', '查火花塞', '测燃油压力'], '失火次数不再增加');
+const LEAN = [['进气漏气或曲轴箱通风阀', 40, [[x => x.leak, 3, '怠速修正高、行驶恢复，符合漏气', .5, '怠速和行驶的修正差不多，不太像漏气']]], ['供油不足', 25, [[x => x.starve, 2.5, '负荷越大修正越高', .6, '负荷大时修正没有变高'], [x => x.has(/^P(0087|2293)$/) || null, 3, '同时有燃油压力故障码']]], ['空气流量计读数偏低', 20, [[x => x.starve, 1.6, '负荷越大偏差越大']]], ['前氧传感器偏差或排气漏气', 15, [[x => x.has(FRONT) || null, 3, '前氧传感器有故障码，混合气读数不可信']]]];
+code(/^P(0171|2187|2177|0174)$/, '混合气过稀', LEAN, ['烟雾法查进气漏气', '怠速时听曲轴箱通风阀有没有吸气声', '测低压和高压燃油压力', '清洁或对比空气流量计'], '长期燃油修正回到 ±6% 内');
+code(/^P(0172|2188|2178|0175)$/, '混合气过浓', [['喷油嘴滴漏', 35, [[NOTE('smell'), 1.6, '有汽油味或冒黑烟']]], ['碳罐电磁阀常开', 25, []], ['机油里混入汽油', 15, []], ['空气流量计或前氧传感器偏差', 25, [[x => x.has(FRONT) || null, 2.5, '前氧传感器有故障码']]]], ['夹住碳罐管路，看修正有没有变化', '查机油有没有汽油味、液位有没有升高', '做喷油嘴滴漏测试'], '长期燃油修正回到 ±6% 内');
+code(/^P(0087|2293|129F)$/, '燃油压力不足', [['低压油泵、滤清器或油泵控制模块', 40, []], ['高压油泵或凸轮', 30, []], ['燃油压力调节阀', 18, []], ['压力传感器', 12, []]], ['先测低压侧，大众的流程要求先排除低压', '低压正常再查高压油泵', '最后查传感器'], '大负荷时轨压不再掉');
+code(/^P(0088|0191)$/, '燃油压力过高或传感器异常', [['燃油轨压力传感器或线路', 45, []], ['压力调节阀卡住', 40, []], ['气门正时偏移', 15, [[x => x.has(/^P00(11|16)/) || null, 3, '同时有正时故障码']]]], ['查传感器插头', '用外接油压表对比', '查调节阀'], '轨压跟随目标变化');
+code(/^P0299$/, '增压压力不足', [['增压管路漏气', 40, []], ['废气旁通阀或执行器', 25, [[x => x.has(/^P2563$/) || null, 3, '同时有执行器位置故障码']]], ['循环阀', 15, []], ['涡轮损坏', 12, [[NOTE('oil'), 1.8, '烧机油或冒蓝烟']]], ['排气堵塞', 8, [[x => x.has(/^P0420$/) || null, 2.5, '同时有催化器故障码']]]], ['给增压管路做打压测漏', '检查旁通阀动作', '最后检查涡轮'], '加速有力，代码不再出现');
+code(/^P(0234|2563)$/, '增压控制异常', [['废气旁通阀或执行器', 50, []], ['控制电磁阀或真空管', 30, []], ['压力传感器', 20, []]], ['检查执行器动作和拉杆', '查真空管', '对比未启动时的进气压力与大气压'], '增压跟随目标');
+code(/^P0420$/, '三元催化器效率低', [['先不要下结论：前氧或失火故障会干扰判断', 1, [[x => x.has(FRONT) || x.has(MIS) || null, 400, '目前有前氧或失火故障码，催化器的结论不可信']]], ['三元催化器老化', 55, []], ['排气漏气', 25, [[NOTE('exhaust'), 2, '动过排气系统']]], ['后氧传感器', 19, []]], ['先修好其他故障码', '查排气漏气', '最后才考虑换催化器'], '催化器自检通过');
+code(/^P(0128|2181|0125)$/, '水温升不上去', [['节温器常开', 60, [[x => x.F.warm ? x.F.warm[1] > 1200 : null, 1.6, '升温明显偏慢', .5, '升温时间正常']]], ['冷却液不足', 25, [[NOTE('coolant'), 2.5, '冷却液变少']]], ['水温传感器', 15, []]], ['冷车时看冷却液液位', '看升温过程，高速时水温往下掉就是节温器', '再对比实际温度'], '行驶水温稳定在 85 °C 以上');
+code(/^P011[5-8]$/, '水温传感器信号异常', [['水温传感器', 55, []], ['插头或线束', 40, []], ['发动机电脑', 5, []]], ['查插头', '冷车时水温应该接近车外温度', '换传感器'], '冷车水温与环境温度一致');
+code(/^P010[0-4]$/, '空气流量计信号异常', [['进气漏气', 38, [[x => x.leak, 2, '燃油修正也像漏气']]], ['空气流量计脏或损坏', 37, []], ['插头或线束', 25, []]], ['检查进气管卡箍和滤芯盒', '清洁空气流量计', '再考虑更换'], '怠速空气流量恢复稳定');
+code(/^P01(06|07|08|1[0-4])$/, '进气压力或进气温度传感器异常', [['传感器本身', 50, []], ['插头或线束', 40, []], ['真空管路', 10, []]], ['未启动时对比进气压力和大气压', '查插头', '换传感器'], '未启动时两者一致');
+code(/^P00(1[0-9]|2\d)$|^P034[0-2]$/, '气门正时或凸轮轴信号异常', [['机油不足、过脏或油路滤网堵塞', 32, []], ['凸轮轴调节阀', 25, []], ['正时链条拉长', 23, [[x => x.has(/^P0016$/) || null, 2, '曲轴与凸轮轴位置对不上'], [NOTE('hard'), 1.6, '冷车难启动']]], ['凸轮轴传感器或线路', 20, [[x => x.has(/^P034/) || null, 2.5, '是传感器信号类代码']]]], ['查机油液位和保养记录', '用大众诊断仪看凸轮轴位置偏差', '偏差超限再拆检链条，拆检前不要长途行驶'], '位置偏差回到限值内');
+code(/^P04(4[0-9]|5[0-9])$/, '燃油蒸汽系统故障', [['油箱盖没盖好或密封圈老化', 35, []], ['碳罐电磁阀', 30, []], ['管路漏气', 25, []], ['碳罐', 10, []]], ['重新盖紧油箱盖，行驶几天再看', '查碳罐电磁阀', '烟雾法查漏'], '蒸汽系统自检通过');
+code(/^P050[5-7]$/, '怠速控制异常', [['节气门脏', 40, []], ['进气漏气或曲轴箱通风阀', 40, [[x => x.leak, 2.5, '燃油修正也像漏气', .6, '燃油修正不像漏气']]], ['节气门体故障', 20, []]], ['清洗节气门并做自适应', '查漏气'], '怠速稳定');
+code(/^P056[0-3]$/, '系统电压异常', [['电瓶老化或亏电', 45, [[NOTE('batt'), 1.8, '电瓶最近亏过电'], [x => (x.F.tests || [])[0] ? x.F.tests[0].rest < 11.8 || x.F.tests[0].low < 9.6 : null, 2, '启动测试偏低', .5, '启动测试正常']]], ['发电机或调节器', 35, [[x => x.volt ? x.volt.hi < 13.2 : null, 1.8, '运转时电压一直升不上去', .5, '电压能升到正常范围，发电机能发电']]], ['主线或搭铁接触不良', 20, []]], ['做电瓶启动测试', '带负载测充电电压', '清洁电瓶桩头和搭铁点'], '运转电压稳定');
+code(/^P2015$/, '进气歧管翻板位置异常', [['翻板连杆或歧管磨损', 60, []], ['执行电机或传感器', 30, []], ['线束', 10, []]], ['检查翻板连杆', '查执行器'], '位置跟随目标');
+code(/^P032[4-9]$|^P033\d$/, '爆震传感器异常', [['传感器或安装力矩不对', 45, []], ['插头或线束', 35, []], ['发动机真实敲击声', 20, []]], ['查插头', '按规定力矩重新安装', '听有没有敲击声'], '代码不再出现');
+code(/^P(0120|0121|0122|0123|022\d|2135|2138)$/, '节气门或油门踏板信号异常', [['节气门体', 50, []], ['油门踏板', 25, []], ['插头或线束', 25, []]], ['查插头', '清洗节气门并做自适应', '再考虑更换'], '两路信号一致');
+code(/^P025A$/, '燃油泵控制模块线路故障', [['油泵控制模块', 50, []], ['线束或插头', 50, []]], ['查模块插头和供电', '量控制线'], '低压供油稳定');
+code(/^U/, '控制模块之间通讯异常', [['供电电压低', 45, [lowV, [NOTE('batt'), 2, '电瓶最近亏过电']]], ['线束或插头', 35, []], ['对应模块故障', 20, []]], ['先确认电瓶正常，再重新读取', '查对应模块的供电和插头'], '代码不再出现');
+function about(c) {
+  const k = K.find(q => q.re.test(c)), n = +(/^P03(\d\d)$/.exec(c) || [])[1]; if (!k) return { t: '没有收录这个代码', causes: [], steps: ['请把代码告诉修理店，不要凭猜测换件'], done: '' };
+  const v = q => typeof q === 'function' ? q(n) : q; return { t: v(k.t), causes: v(k.causes), steps: v(k.steps), done: k.done };
+}
+function explain(c, x) {
+  const a = about(c), F = x.F, list = a.causes.map(([name, w, ev]) => { const why = []; for (const [test, f, yes, g, no] of ev) { let r = null; try { r = test(x); } catch {} if (r === null || r === undefined) continue; const say = q => typeof q === 'function' ? q(x) : q; if (r) { w *= f; why.push([f > 1 ? 1 : 0, say(yes)]); } else if (g) { w *= g; if (no) why.push([g > 1 ? 1 : 0, say(no)]); } } return { name, w, why }; });
+  const sum = list.reduce((s, q) => s + q.w, 0) || 1; for (const q of list) { q.share = q.w / sum; q.tag = q.share >= .45 ? '最可能' : q.share >= .18 ? '有可能' : '较少见'; } list.sort((p, q) => q.w - p.w); if (list[0] && list[0].share < .45 && list[0].share >= .3) list[0].tag = '首先怀疑';
+  const notes = [], fz = F.freeze && F.freeze.code === c ? F.freeze.v : null;
+  if (c === 'P2626') { notes.push('大众的判定条件是前氧信号电压超过 4.81 V，属于电路故障。失火或漏气不会引起它。'); if (x.stuck) notes.push('前氧电流固定不动，与电脑停用这个传感器的表现一致。'); }
+  if (MIS.test(c)) { notes.push('如果发动机灯闪烁，或车抖得厉害，请尽快安全停车。继续开可能烧坏三元催化器。'); if (x.has(/^P2(626|237|243|251)$/)) notes.push('前氧故障影响所有气缸，很难单独解释某一缸失火，应当作两个问题查。大众的流程是先处理其他故障码，再查失火。'); if (!x.mis.list.length) notes.push('还没读到车辆的各缸失火计数，读到后判断会更准。'); }
+  if (/^P(017|218|217)/.test(c) && x.frozen) notes.push('混合气修正目前停用，燃油修正数据不能用来判断。');
+  if (!F.codes.conf.includes(c)) notes.push('这是待定故障，还没有被车辆确认。行驶几次后再读一次更可靠。');
+  return { code: c, t: a.t, sys: sysOf(c), conf: F.codes.conf.includes(c), causes: list, steps: a.steps, done: a.done, notes, fz };
+}
+
+// ================= compared with this car's own past =================
+const TREND = [['idle', 'volt', '怠速电压', 'V', .5, f2], ['idle', 'maf', '怠速空气流量', 'g/s', .8, f2], ['idle', 'map', '怠速进气压力', 'kPa', 7, f0], ['idle', 'rpm', '怠速转速', '转', 70, f0], ['idle', 'ltft', '怠速长期修正', '%', 4, f1], ['drive', 'ltft', '行驶长期修正', '%', 4, f1], ['drive', 'temp', '行驶水温', '°C', 8, f0]];
+function trends(F) {
+  const out = []; for (const [b, k, name, u, d, f] of TREND) { const now = F.cond[b] && F.cond[b][k], old = F.past.map(p => p.cond[b] && p.cond[b][k]).filter(q => q && q[0] >= 5).map(q => q[1]); if (!F.live) old.shift(); if (!now || now.n < 10 || old.length < 3) continue; const m = median(old); out.push({ name, now: f(now.avg), was: f(m), u, off: Math.abs(now.avg - m) > d }); } return out;
+}
+
+// ================= everything together =================
+function run(F) {
+  const x = look(F), systems = health(x), codes = x.all.map(c => explain(c, x)).sort((a, b) => MIS.test(a.code) - MIS.test(b.code) || b.conf - a.conf), first = [];
+  for (const c of codes) if (c.steps[0] && first.length < 3) first.push({ act: c.steps[0], why: `${c.code}，${c.causes[0] ? '先怀疑' + c.causes[0].name : c.t}` });
+  for (const s of systems) if (s.lv && first.length < 4 && !codes.some(c => c.sys === s.id) && !(s.id === 'fuel' && x.byO2 && x.idleTrim === null)) first.push({ act: { power: '做一次电瓶启动测试，再带负载测充电电压', cool: '冷车时检查冷却液液位，留意水温变化', air: '检查进气管卡箍、空气滤芯和传感器插头', fuel: '查进气漏气和燃油压力', fire: '检查火花塞和点火线圈', o2: '检查氧传感器插头', emis: '修好其他问题后，再行驶几天看自检结果' }[s.id], why: `${s.name}：${s.items[0][1]}` });
+  const n = l => systems.filter(s => s.lv === l).length, worst = Math.max(-1, ...systems.map(s => s.lv ?? -1));
+  const say = worst < 0 ? '还没有足够的数据' : worst === 2 ? `${n(2)} 个系统有明确问题` : worst === 1 ? `${n(1)} 个系统需要留意` : n(null) > n(0) ? '没发现问题，但数据还不够' : n(null) ? '已检查的系统正常' : '7 个系统都正常';
+  const car = vin(F.car.vin);
+  return { F, x, car, eng: x.eng, systems, codes, first, trends: trends(F), say, worst, counts: [n(2), n(1), n(0), n(null)] };
+}
+
+// ================= shown the same way in both apps =================
+const LV = ['正常', '留意', '有问题'], CL = ['ok', 'warn', 'bad'], IC = ['✓', '!', '!'];
+const NOTES = [['shake', '怠速发抖'], ['weak', '加速无力'], ['hard', '冷车难启动'], ['smell', '汽油味或冒黑烟'], ['oil', '烧机油或冒蓝烟'], ['coolant', '冷却液变少'], ['batt', '电瓶最近亏过电'], ['wash', '涉水或洗过发动机舱'], ['o2swap', '换过氧传感器'], ['exhaust', '动过排气系统'], ['plug', '火花塞超过 4 万公里没换']];
+const mark = l => `<span class="mark ${l === null ? 'no' : CL[l]}" aria-hidden="true">${l === null ? '?' : IC[l]}</span>`;
+const strip = R => `<div class="d-strip">${R.systems.map(s => `<button data-diag="${s.id}" class="${s.lv === null ? '' : CL[s.lv]}">${mark(s.lv)}<span>${s.name}</span></button>`).join('')}</div>`;
+function carHtml(R, o) {
+  const { F, car, eng } = R, bits = []; const name = F.name || (car ? [car.brand, car.model].filter(Boolean).join(' ') : ''); if (eng.cyl) bits.push(`${eng.cyl} 缸${eng.how && eng.how !== '发动机电脑提供' ? `（${eng.how}）` : ''}`); if (eng.disp) bits.push(`${eng.disp.toFixed(1)} L`); else if (eng.vinDisp) bits.push(`${eng.vinDisp}（按车架号推断）`); else if (eng.est) bits.push(`按进气量估算约 ${eng.est.toFixed(1)} L`);
+  const rows = [['发动机', [F.car.ecode, eng.name, bits.join('，')].filter(Boolean).join('　') || '还不能确定'], ['发动机电脑', [F.car.part, F.car.sw].filter(Boolean).join('，')], ['标定号', F.car.cal]].filter(r => r[1]);
+  return `<div class="d-car"><div><h2>${name ? `${esc(name)}${car && car.year ? `，约 ${car.year} 年` : ''}` : F.live && F.car.t ? '车辆没有提供车架号' : '还没识别车辆'}</h2><p>${car ? `${esc(car.maker)}${F.name ? '。车型由你填写' : car.model ? '。车型按车架号推断，请核对' : car.code ? `。车型代码 ${esc(car.code)}，没有收录对应车型` : ''}${car.ok ? '' : car.cn ? '。车架号校验位不符，可能读错' : '。校验位不符，部分进口车属于正常'}` : '连接后自动读取车架号，只在本机识别，不会上传。'}</p><form class="d-name" data-name><input name="n" maxlength="40" aria-label="车型名称" placeholder="${name ? '车型不对？在这里更正' : '也可以手动填写车型'}"><button>保存</button></form></div><dl>${car ? `<div><dt>车架号</dt><dd><button class="text" data-vin aria-label="显示或隐藏车架号">${esc(o.vin ? car.vin : car.vin.slice(0, 8) + '•••••' + car.vin.slice(-4))}</button></dd></div>` : ''}${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`;
+}
+const FZ = { rpm: ['转速', '转', f0], speed: ['车速', 'km/h', f0], temp: ['水温', '°C', f0], load: ['负荷', '%', f0], map: ['进气压力', 'kPa', f0], stft: ['短期修正', '%', f1], ltft: ['长期修正', '%', f1], iat1: ['进气温度', '°C', f0], rail: ['轨压', 'MPa', f1] };
+const frozen = v => Object.entries(FZ).filter(([k]) => v[k] !== undefined).map(([k, [n, u, f]]) => `${n} ${f(v[k])} ${u}`);
+function codeHtml(c, todo) {
+  return `<article class="code d-code"><header><b>${esc(c.code)}</b><div><h3>${esc(c.t)}</h3><span class="chip ${c.conf ? 'bad' : 'warn'}">${c.conf ? '已确认' : '待定'}</span></div>${todo ? `<button class="${todo(c.code) ? '' : 'main'}" data-code="${esc(c.code)}" data-t="${esc(c.code + ' ' + c.t)}" ${todo(c.code) ? 'disabled' : ''}>${todo(c.code) ? '已在待修' : '加入待修'}</button>` : ''}</header>
+    ${c.notes.map(n => `<p class="d-note">${esc(n)}</p>`).join('')}${c.fz && frozen(c.fz).length ? `<p class="d-note"><b>故障发生那一刻：</b>${frozen(c.fz).join('，')}</p>` : ''}
+    ${c.causes.length ? `<h2>疑似原因</h2><ol class="d-causes">${c.causes.filter(q => q.share > .02).map((q, i) => `<li class="${i ? '' : 'top'}"><div class="d-row"><b>${esc(q.name)}</b><span class="chip">${q.tag}</span></div><div class="d-bar"><i style="width:${Math.max(3, q.share * 100).toFixed(0)}%"></i></div>${q.why.map(([s, t]) => `<p><span class="mark ${s ? '' : 'no'}" role="img" aria-label="${s ? '支持' : '不支持'}">${s ? '✓' : '×'}</span>${esc(t)}</p>`).join('')}</li>`).join('')}</ol>` : ''}
+    <h2>怎么查</h2><ol class="steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${c.done ? `<p class="d-note"><b>怎样算修好：</b>${esc(c.done)}</p>` : ''}</article>`;
+}
+function html(R, o = {}) {
+  const { F } = R, [bad, watch, ok, none] = R.counts;
+  return `${carHtml(R, o)}<div class="d-sum ${R.worst === 2 ? 'bad' : R.worst === 1 ? 'warn' : ''}"><h2>${R.say}</h2><p>${[bad && `${bad} 个有问题`, watch && `${watch} 个留意`, ok && `${ok} 个正常`, none && `${none} 个数据不足`].filter(Boolean).join('，')}${F.live ? '。数据越多判断越准' : F.when ? '。根据上次连接的数据' : ''}</p></div>
+    ${R.first.length ? `<h2>先做这几件事</h2><ol class="steps d-first">${R.first.map(a => `<li><b>${esc(a.act)}</b><p>${esc(a.why)}</p></li>`).join('')}</ol>` : ''}
+    <h2>各系统状况</h2><div class="d-sys">${R.systems.map(s => `<section id="d-${s.id}"><header>${mark(s.lv)}<h3>${s.name}</h3><span>${s.lv === null ? '数据不足' : LV[s.lv]}</span></header>${s.items.map(([l, t]) => `<p class="${l ? CL[l] : ''}">${esc(t)}</p>`).join('')}${s.need ? `<p class="need">还需要：${esc(s.need)}</p>` : ''}</section>`).join('')}</div>
+    ${R.codes.length ? `<h2>故障码分析</h2>${R.codes.map(c => codeHtml(c, o.todo)).join('')}` : `<h2>故障码分析</h2><div class="empty">${F.read ? '没有读到故障码。' : '连接盒子后自动读取故障码。'}</div>`}
+    ${R.x.mis.list.length ? `<h2>各缸失火记录</h2><div class="d-cyl">${R.x.mis.list.map(m => `<div class="${R.x.mis.top && R.x.mis.top.c === m.c ? 'top' : ''}"><b>${m.now}</b><span>第 ${m.c} 缸</span><small>近期平均 ${m.avg}</small></div>`).join('')}</div>` : ''}
+    <h2>你观察到的情况</h2><p class="dim">点选符合的，原因排序会跟着调整。</p><div class="d-notes">${NOTES.map(([k, n]) => `<button data-note="${k}" aria-pressed="${!!(F.notes || {})[k]}">${n}</button>`).join('')}</div>
+    ${R.trends.length ? `<h2>和这台车以前比</h2><div class="d-trend">${R.trends.map(t => `<div class="${t.off ? 'off' : ''}"><span>${t.name}</span><b>${t.now}<small>${t.u}</small></b><small>平时 ${t.was}${t.off ? '，变化较大' : ''}</small></div>`).join('')}</div>` : `<p class="note">记录满 3 次行程后，会和这台车平时的数据比较，提前发现变化。</p>`}
+    <p class="note">原因排序由维修经验和车上数据推算，表示先查哪个，不是实测概率。判断线主要来自大众 3.6 六缸和 EA888 发动机的公开技术资料；2.5T 没有公开数据，只能借用同系列的数值。换零件前请按步骤实际测量。</p>`;
+}
+function text(R) {
+  const { F, car, eng } = R, L = ['', '健康评估：' + R.say]; if (car) L.push(`车辆：${F.name || [car.brand, car.model].filter(Boolean).join(' ')}${car.year ? `，约 ${car.year} 年` : ''}，车架号后 6 位 ${car.vin.slice(-6)}`); if (eng.name || F.car.part || F.car.ecode) L.push(`发动机：${[F.car.ecode, eng.name, F.car.part, F.car.sw].filter(Boolean).join('，')}`);
+  for (const s of R.systems) L.push(`- ${s.name}：${s.lv === null ? '数据不足' : LV[s.lv]}${s.items.length ? '。' + s.items.filter(i => i[0] || s.lv === 0 || s.lv === null).map(i => i[1]).join('；') : ''}`);
+  for (const c of R.codes) { L.push('', `${c.code} ${c.t}（${c.conf ? '已确认' : '待定'}）`, '疑似原因：' + c.causes.filter(q => q.share > .05).map((q, i) => `${i + 1}. ${q.name}（${q.tag}）`).join('；')); if (c.fz) L.push('故障发生时：' + frozen(c.fz).join('，')); L.push('检查步骤：' + c.steps.map((s, i) => `${i + 1}. ${s}`).join('；')); }
+  if (R.x.mis.list.length) L.push('', '各缸失火次数：' + R.x.mis.list.map(m => `${m.c} 缸 ${m.now}`).join('，')); return L.join('\n');
+}
+const css = `.d-car{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;padding-bottom:20px}.d-car h2{margin:0;font-size:22px}.d-car p{color:var(--dim)}.d-car>div{flex:1 1 260px}.d-car dl{flex:1 1 300px;margin:0}.d-car dl div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-top:1px solid var(--line)}.d-car dt{color:var(--dim);flex:none}.d-car dd{margin:0;text-align:right;overflow-wrap:anywhere;white-space:normal}.d-name{display:flex;gap:8px;margin-top:10px;max-width:340px}.d-name input{flex:1}.d-car dd button{min-height:0;padding:0;color:inherit;font-weight:500}
+.d-sum{padding:18px 20px;border-radius:14px;background:var(--soft)}.d-sum.warn{background:var(--warnbg)}.d-sum.bad{background:var(--badbg)}.d-sum h2{margin:0;font-size:24px}.d-first p{color:var(--dim);margin:2px 0 6px}.mark.ok{background:var(--ok);color:var(--bg)}
+.d-sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}.d-sys section{max-width:none;margin:0;padding:13px 0 12px;border-top:1px solid var(--line)}.d-sys header{display:flex;align-items:center;gap:10px;margin-bottom:5px}.d-sys header h3{flex:1}.d-sys header>span:last-child{color:var(--dim)}.d-sys p{font-size:.94em;color:var(--dim);margin:3px 0 3px 32px}.d-sys p.bad,.d-sys p.warn{color:var(--ink)}.d-sys .need{color:var(--blue)}
+.d-code header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.d-code header>b{font:600 44px/1 var(--num)}.d-code header>div{flex:1 1 190px}.d-code h2{font-size:1.08em;margin:20px 0 8px}.d-note{margin:10px 0 0}.d-causes{list-style:none;margin:0;padding:0}.d-causes li{display:block!important;padding:9px 0!important}.d-causes p{display:flex;gap:9px;color:var(--dim);font-size:.94em;margin:5px 0 0}.d-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.d-row b{font-weight:600}.d-code .chip{flex:none;white-space:nowrap;background:var(--line)}.d-code header .chip.warn{background:var(--warn)}.d-code header .chip.bad{background:var(--bad)}.d-causes .top .chip{background:var(--blue);color:var(--on)}.d-bar{height:7px;margin-top:7px;border-radius:4px;background:var(--line);overflow:hidden}.d-bar i{display:block;height:100%;border-radius:4px;background:var(--dim)}.top .d-bar i{background:var(--blue)}
+.d-cyl,.d-trend{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px}.d-trend{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.d-cyl div,.d-trend div{padding:12px 14px;border-radius:12px;background:var(--soft)}.d-cyl b,.d-trend b{display:block;font:600 28px/1.2 var(--num)}.d-cyl .top,.d-trend .off{background:var(--warnbg)}.d-cyl span,.d-cyl small,.d-trend span,.d-trend small{display:block;color:var(--dim);font-size:.88em}.d-trend b small{display:inline;margin-left:4px}
+.d-notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.d-notes button[aria-pressed=true]{background:var(--blue);color:var(--on)}#health h2{margin-top:0}#health:not(:empty){margin-bottom:30px}.d-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.d-strip button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 11px;font-weight:500;text-align:left;white-space:nowrap}.d-strip button.warn{background:var(--warnbg)}.d-strip button.bad{background:var(--badbg)}.d-strip .mark{width:20px;height:20px;margin:0}`;
+return { run, html, readiness, strip, text, vin, css, codeHtml, about, MODELS, WMI, NOTES };
 })();
 </script><script>
 (function () {
@@ -185,54 +413,23 @@ const PIDS = { // key: [pid, bytes needed, decode, every n seconds]
   rpm: [0x0C, 2, d => w(d) / 4, 0], speed: [0x0D, 1, d => d[0], 0], temp: [0x05, 1, d => d[0] - 40, 3],
   load: [0x04, 1, d => d[0] / 2.55, 3], map: [0x0B, 1, d => d[0], 6], maf: [0x10, 2, d => w(d) / 100, 6], thr: [0x11, 1, d => d[0] / 2.55, 6],
   stft: [0x06, 1, d => d[0] / 1.28 - 100, 6], ltft: [0x07, 1, d => d[0] / 1.28 - 100, 10], fuelsys: [0x03, 1, d => d[0], 10],
+  lam: [0x34, 4, d => w(d) / 32768, 5], adv: [0x0E, 1, d => d[0] / 2 - 64, 6], ecuv: [0x42, 2, d => w(d) / 1000, 10], absload: [0x43, 2, d => w(d) / 2.55, 10],
+  rail: [0x6D, 5, d => d[0] & 2 ? w(d, 3) / 100 : null, 10], boost: [0x70, 5, d => d[0] & 2 ? w(d, 3) / 32 : null, 6], cat: [0x3C, 2, d => w(d) / 10 - 40, 30], iat1: [0x68, 2, d => d[0] & 1 ? d[1] - 40 : null, 15],
+  amb: [0x46, 1, d => d[0] - 40, 60], baro: [0x33, 1, d => d[0], 60], evap: [0x2E, 1, d => d[0] / 2.55, 30], ltftb: [0x56, 1, d => d[0] / 1.28 - 100, 15],
   o2ma: [0x34, 4, d => w(d, 2) / 256 - 128, 5], o2b: [0x15, 1, d => d[0] / 200, 10], fuel: [0x2F, 1, d => d[0] / 2.55, 30], mil: [0x01, 1, d => d[0] >> 7, 30] };
 let stat = {}, v = {}, at = {}, due = {}, cur = { conf: null, pend: null, t: 0 };
-const AGE = { rpm: 8000, speed: 8000, volt: 8000, fuel: 90000, mil: 90000 };
+const AGE = { rpm: 8000, speed: 8000, volt: 8000, fuel: 90000, mil: 90000, cat: 90000, evap: 90000, amb: 150000, baro: 150000 };
+let cond = {}, car = null, ready = null, mon = [], monT = 0, warm = {};
+// the driving condition a reading belongs to, so idle is never averaged with motorway
+function bucket() { const r = get('rpm'), t = get('temp'); return r === null ? null : r < 300 ? 'key' : t !== null && t < 70 ? 'cold' : get('load') > 75 ? 'load' : !get('speed') ? (r < 1100 ? 'idle' : 'rev') : 'drive'; }
 const get = k => at[k] && Date.now() - at[k] < (AGE[k] || 35000) ? v[k] : null;
-const put = (k, x) => { v[k] = x; at[k] = Date.now();
+const put = (k, x) => { if (x === null) return; v[k] = x; at[k] = Date.now();
+  const b = bucket(); if (b) { const c = (cond[b] ??= {})[k] ??= [0, 0, 0, x, x]; c[0]++; c[1] += x; c[2] += x * x; c[3] = Math.min(c[3], x); c[4] = Math.max(c[4], x); }
+  if (k === 'temp') { warm.from ??= x; if (get('rpm') > 300) { warm.run ??= Date.now(); if (x >= 80 && warm.from < 60) warm.t80 ??= Math.round((Date.now() - warm.run) / 1000); } }
   if (get('rpm') > 300) { const t = stat[k] ??= { lo: x, hi: x, n: 0 }; t.lo = Math.min(t.lo, x); t.hi = Math.max(t.hi, x); t.n++; } };
 
 // ---------- fault knowledge ----------
-const KB = {
-  P2626: ['前氧传感器泵电流微调电路断路', '电脑可能停用混合气修正，油耗和排放会变差。', ['查前氧传感器插头：进水、氧化、退针', '查插头到发动机电脑的线束', '按手册量微调电路的通断和电阻', '线路正常再换传感器，不要剪掉原插头']],
-  P0171: ['混合气过稀（第 1 排）', '常见于漏气或供油不足。', ['查进气管路漏气', '查燃油压力', '查空气流量计']],
-  P0172: ['混合气过浓（第 1 排）', '常见于喷油嘴滴漏或传感器偏差。', ['查喷油嘴', '查燃油压力', '查空气流量计']],
-  P0420: ['三元催化器效率低（第 1 排）', '先排除失火和氧传感器故障，再判断催化器。', ['先修失火和氧传感器故障', '查排气漏气', '最后检测催化器']],
-  P0562: ['系统电压低', '供电或充电不足。', ['测电瓶健康度', '测发电机输出', '查正极线和搭铁线']],
-  P0563: ['系统电压高', '可能损坏电器，请尽快检查。', ['查发电机调节器', '查电瓶接线']],
-  P0128: ['冷却液温度达不到节温器工作温度', '常见于节温器常开。', ['查冷却液液位', '查节温器']],
-  P0299: ['涡轮增压压力不足', '加速会无力。', ['查增压管路漏气', '查泄压阀', '查涡轮']] };
-function info(c) {
-  if (KB[c]) return KB[c];
-  const m = /^P03(0\d|1[0-2])$/.exec(c);
-  if (m) return [+m[1] ? `第 ${+m[1]} 缸失火` : '多缸随机失火', '若发动机灯闪烁或车抖得厉害，尽快安全停车，继续开可能烧坏三元催化器。', ['查该缸火花塞', '点火线圈与其他缸对调，看故障是否跟着走', '查喷油嘴和缸压']];
-  return ['本 App 没有收录这个代码', '请把代码告诉修理店，不要凭猜测换件。', []];
-}
-
-// Evidence: what the readings say about a code. ok: 1 supports, 0 speaks against, null not enough data
-const O2 = /^P(2626|2627|2628|013[0-5]|0030|0031|0032|2195|2196|2237|2243|2251)$/;
-function evidence(c) {
-  const e = [], fs = get('fuelsys'), lt = get('ltft'), st = get('stft'), V = stat.volt, h = db.codes[c], add = (ok, t) => e.push([ok, t]);
-  if (h?.n > 1) add(1, `在 ${+h.n} 次连接中都出现，不像偶发误报`);
-  if (O2.test(c)) {
-    add(fs === null ? null : fs === 8 || fs === 16 ? 1 : 0, fs === null ? '还没读到燃油系统状态' : fs === 8 ? '发动机电脑因故障停用了氧传感器反馈' : fs === 16 ? '闭环运行，但电脑认为有氧传感器故障' : '燃油系统状态目前没有报告故障');
-    const o = stat.o2ma; if (!o || o.n < 6) add(null, '发动机运转时间不够，还不能判断前氧信号');
-    else if (o.hi - o.lo < .01) add(1, `前氧电流一直固定在 ${(Math.abs(o.hi) < .005 ? 0 : o.hi).toFixed(2)} mA，不像真实信号`); else add(0, `前氧电流在 ${o.lo.toFixed(2)} 到 ${o.hi.toFixed(2)} mA 之间变化，信号是活的`);
-    const a = stat.stft; if (a?.n > 5 && a.lo === a.hi && a.lo === 0) add(1, '短期燃油修正一直是 0，电脑没有在修正混合气');
-  } else if (/^P03/.test(c)) {
-    if (fs === 8) add(1, '混合气修正已停用，可能加重失火，建议先修氧传感器故障');
-    if (lt !== null && Math.abs(lt) > 10) add(1, `长期燃油修正 ${lt.toFixed(1)}%，混合气偏离可能与失火有关`);
-    add(null, '盒子不提供每缸的失火次数，数据流不能区分火花塞、线圈和喷油嘴');
-  } else if (/^P017[1-5]$/.test(c)) {
-    if (lt === null) add(null, '还没读到长期燃油修正'); else { const lean = /[14]$/.test(c), x = lt + (st || 0); add((lean ? x > 10 : x < -10) ? 1 : 0, `长期加短期燃油修正合计 ${x.toFixed(1)}%`); }
-  } else if (/^P056[0-3]$/.test(c)) {
-    if (!V || V.n < 10) add(null, '发动机运转时间不够，还不能判断充电电压'); else add((c === 'P0563' ? V.hi > 15 : V.lo < 12.5) ? 1 : 0, `本次运转电压 ${V.lo.toFixed(2)} 到 ${V.hi.toFixed(2)} V`);
-  } else if (c === 'P0128') {
-    const t = get('temp'); add(t === null || !trip || Date.now() - trip.start < 9e5 ? null : t < 75 ? 1 : 0, t === null ? '还没读到水温' : `水温 ${t} °C，请行驶 15 分钟以上再判断`);
-  }
-  if (V?.n > 10 && V.lo < 12.2 && !/^P056/.test(c)) add(1, `运转电压低到过 ${V.lo.toFixed(2)} V，低电压也会引起误报，请一并检查`);
-  return e;
-}
+const info = c => [DIAG.about(c).t];
 function snap() { const o = {}; for (const k of [...Object.keys(PIDS), 'volt']) { const x = get(k); if (x !== null) o[k] = +x.toFixed(2); } return o; }
 
 // ---------- alerts ----------
@@ -246,7 +443,7 @@ const RULES = [ // id, level, seconds it must last, test, title, advice
   ['flat', 2, 10, s => s.rpm === 0 && s.volt !== null && s.volt < 11.8, '电瓶电压低', '请关掉 ON 档或启动发动机，否则可能打不着火。'],
   ['loop', 1, 5, s => s.fuelsys === 8, '混合气修正已停用', '发动机电脑因故障不再使用氧传感器反馈，请查氧传感器故障码。'],
   ['trim', 1, 60, s => s.on && Math.abs(s.ltft) > 15, '长期燃油修正过大', '混合气偏离较多，请查漏气、供油和传感器。'],
-  ['mil', 2, 0, s => s.mil === 1, '发动机故障灯已点亮', '到“故障”页查看代码。灯闪烁时请尽快安全停车。'] ];
+  ['mil', 2, 0, s => s.mil === 1, '发动机故障灯已点亮', '到“诊断”页查看原因。灯闪烁时请尽快安全停车。'] ];
 function judge() {
   const s = {}; for (const k of [...Object.keys(PIDS), 'volt']) s[k] = get(k);
   s.on = s.rpm !== null && s.rpm > 300;
@@ -294,7 +491,7 @@ async function run(isDemo) {
     try { dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'AD20' }], optionalServices: [AD20.SERVICE] }); }
     catch (e) { return setState('off', e.name === 'NotFoundError' ? '没有选择盒子。找不到时请确认盒子灯亮，并退出万车宝 App。' : '蓝牙打不开：' + e.message); }
   }
-  demo = isDemo; want = true; stat = {}; v = {}; at = {}; due = {}; cur = { conf: null, pend: null, t: 0 }; told = new Set(); for (const k in since) delete since[k];
+  demo = isDemo; want = true; stat = {}; v = {}; at = {}; due = {}; cur = { conf: null, pend: null, t: 0 }; told = new Set(); cond = {}; car = null; ready = null; mon = []; monT = 0; warm = {}; for (const k in since) delete since[k];
   trip = { id: uid(), start: Date.now(), end: Date.now(), km: 0, alerts: [], s: [], vmin: null, vmax: null, tmax: null }; dead = 0; idle = Date.now();
   keepAwake(); let tries = 0;
   while (want) {
@@ -312,19 +509,22 @@ async function run(isDemo) {
   finish(); setState('off', msg);
 }
 async function poll() {
-  let last = Date.now();
+  let last = Date.now(), have = null;                                                          // what this car offers, so missing items cost no waiting
   while (want && link.alive()) {
     const x = await link.volts(); if (x !== null) put('volt', x);
+    if (!have) { const h = []; for (const b of [0, 0x20, 0x40, 0x60]) { const m = mask(await link.obd(1, b), b); h.push(...m); if (!m.includes(b + 0x20)) break; } if (h.length) have = h; }
     let got = 0, asked = 0;
     for (const [k, [pid, n, f, every]] of Object.entries(PIDS)) {
       if (!want || !link.alive()) return;
-      if (Date.now() < (due[k] || 0) || (dead > 2 && k !== 'rpm')) continue;
+      if (Date.now() < (due[k] || 0) || (dead > 2 && k !== 'rpm') || (have && !have.includes(pid))) continue;
       due[k] = Date.now() + every * 1000; asked++;
       const d = await link.obd(1, pid);
       if (d && d.length >= n) { put(k, f(d)); got++; } else if (every && got) due[k] = Date.now() + 60000; // car does not offer it: ask rarely
     }
     if (asked) dead = got ? 0 : dead + 1;
+    if (!dead && !car) await readCar();
     if (!dead && Date.now() - cur.t > 60000) await readCodes();
+    if (!dead && Date.now() - monT > 300000) await readMonitors();
     const now = Date.now(), sp = get('speed');
     if (sp) { const km = sp * (now - last) / 3.6e6; trip.km += km; if (db.odo !== null && !demo) db.odo += km; }
     last = now;
@@ -334,10 +534,37 @@ async function poll() {
     await sleep(250);
   }
 }
+// ---- vehicle data beyond live readings: identity, freeze frame, self-test results. Stays on this phone ----
+const chars = d => d.filter(c => c >= 32 && c < 127).map(c => String.fromCharCode(c)).join('').trim();
+const mask = (d, base) => d && d.length >= 4 ? Array.from({ length: 32 }, (_, i) => i).filter(i => d[i >> 3] >> (7 - i % 8) & 1).map(i => base + i + 1) : [];
+async function readCar() {
+  car = {}; let d = await link.obd(9, 2, 1500); if (d) car.vin = chars(d.slice(1)).slice(-17);
+  for (const [k, p] of [['cal', 4], ['ecu', 10]]) if ((d = await link.obd(9, p, 1000))) car[k] = chars(d.slice(1));
+  for (const [k, i] of [['vin2', 0xF190], ['part', 0xF187], ['sw', 0xF189], ['engine', 0xF197], ['odx', 0xF19E], ['ecode', 0xF1AD]]) if ((d = await link.ident(i, 800))) car[k] = chars(d);
+  if (car.vin?.length !== 17 && car.vin2?.length === 17) car.vin = car.vin2; delete car.vin2;
+  if (Object.keys(car).length) { db.car = { ...db.car, ...car, t: Date.now() / 1000 }; save(); }
+}
+async function readMonitors() {
+  monT = Date.now(); const have = [], out = [];
+  for (let b = 0; b < 0xC0; b += 0x20) { const m = mask(await link.obd(6, b, 1000), b); have.push(...m); if (!m.includes(b + 0x20)) break; }
+  for (const m of have.filter(x => x % 0x20)) { if (!want) return; const r = await link.obd(6, m, 1000); if (!r) continue; const d = [m, ...r];
+    for (let i = 0; i + 9 <= d.length; i += 9) out.push({ mid: d[i], tid: d[i + 1], unit: d[i + 2], v: w(d, i + 3), lo: w(d, i + 5), hi: w(d, i + 7) }); }
+  if (out.length) { mon = out; db.mon = { t: Date.now() / 1000, list: out }; save(); }
+}
+async function readFreeze() {
+  const d = await link.obd(2, 2, 1000, 0); if (!d || d.length < 2 || !(d[0] || d[1])) return;
+  let have = mask(await link.obd(2, 0, 1000, 0), 0); if (!have.length) have = [3, 4, 5, 6, 7, 11, 12, 13];
+  for (const b of [0x20, 0x40]) if (have.includes(b)) have.push(...mask(await link.obd(2, b, 1000, 0), b));
+  const v = {}; for (const [k, [pid, n, f]] of Object.entries(PIDS)) if (have.includes(pid) && pid !== 1) { const x = await link.obd(2, pid, 1000, 0); if (x && x.length >= n) { const y = f(x); if (y !== null) v[k] = +y.toFixed(3); } }
+  db.freeze = { code: 'PCBU'[d[0] >> 6] + (d[0] >> 4 & 3) + (d[0] & 15).toString(16).toUpperCase() + d[1].toString(16).toUpperCase().padStart(2, '0'), v, t: Date.now() / 1000 }; save();
+}
 async function readCodes() {
-  const a = await link.dtcs(3), b = await link.dtcs(7);
+  const was = JSON.stringify([cur.conf, cur.pend]), a = await link.dtcs(3), b = await link.dtcs(7);
   cur = { conf: a ?? cur.conf, pend: b ?? cur.pend, t: Date.now() };
   for (const c of new Set([...(a || []), ...(b || [])])) { const h = db.codes[c] ??= { first: Date.now(), n: 0 }; h.last = Date.now(); h.snap ??= { t: Date.now(), v: snap() }; h.conf = !!h.conf || !!a?.includes(c); if (h.trip !== trip.id) { h.n++; h.trip = trip.id; } }
+  const r = await link.obd(1, 1); if (r && r.length >= 4) ready = r.slice(0, 4);
+  if (JSON.stringify([cur.conf, cur.pend]) !== was) await readFreeze();
+  db.diag = { codes: { conf: cur.conf || [], pend: cur.pend || [], perm: [] }, ready, t: Date.now() / 1000 };
   save();
 }
 function sample(now) {
@@ -350,23 +577,40 @@ function sample(now) {
   if (!demo) { db.last = trip; save(); }
 }
 function finish() {
+  if (trip) { trip.cond = packed(); if (warm.t80) trip.t80 = [warm.from, warm.t80]; }
   if (trip && trip.s.length > 2 && !demo) { const { s, ...t } = trip; db.last = trip; db.trips.unshift(t); db.trips = db.trips.slice(0, 60); }
   if (demo) { v = {}; at = {}; cur = { conf: null, pend: null, t: 0 }; db = stash; }
   demo = false; trip = null; active = []; told = new Set(); save(); try { lock?.release(); } catch {} drawAll();
 }
 let stash = null;
+const packed = () => Object.fromEntries(Object.entries(cond).map(([b, ks]) => [b, Object.fromEntries(Object.entries(ks).map(([k, c]) => [k, [c[0], +(c[1] / c[0]).toFixed(3), +c[3].toFixed(3), +c[4].toFixed(3)]]))]));
+// everything the diagnosis needs: live when connected, otherwise what was last stored
+function facts() {
+  const live = state === 'on' && !!trip, past = db.trips.filter(t => t.cond), D = db.diag || {}, un = (c, sd) => ({ n: c[0], avg: c[1], sd, lo: c[2], hi: c[3] }); let co = {};
+  if (Object.keys(cond).length && live) for (const [b, ks] of Object.entries(cond)) { co[b] = {}; for (const [k, c] of Object.entries(ks)) co[b][k] = { n: c[0], avg: c[1] / c[0], sd: Math.sqrt(Math.max(0, c[2] / c[0] - (c[1] / c[0]) ** 2)), lo: c[3], hi: c[4] }; }
+  else if (past[0]) for (const [b, ks] of Object.entries(past[0].cond)) { co[b] = {}; for (const k in ks) co[b][k] = un(ks[k], null); }
+  const now = {}; if (live) for (const k of [...Object.keys(PIDS), 'volt']) now[k] = get(k);
+  return { live, demo, car: db.car || {}, cond: co, when: live ? null : past[0]?.end / 1000 || null, now, codes: live ? { conf: cur.conf || [], pend: cur.pend || [], perm: [] } : D.codes || { conf: [], pend: [], perm: [] },
+    read: live ? !!cur.t : !!db.diag, hist: db.codes, ready: live ? ready : D.ready, freeze: db.freeze || null, mon: db.mon || null, warm: live && warm.t80 ? [warm.from, warm.t80] : null, ran: live && warm.run ? (Date.now() - warm.run) / 1000 : 0,
+    past: past.slice(0, 20).map(t => ({ t: t.end / 1000, cond: t.cond, t80: t.t80 })), tests: [], notes: db.notes || {}, name: db.carname || '', odo: db.odo };
+}
 // Demo: a made-up car answering through the real protocol code
 function demoClient() {
   const t0 = Date.now(), rx = new AD20.Decoder(0xAA); let n = 0, open = true;
   const c = new AD20.Client(async x => { for (const b of rx.feed(x)) setTimeout(() => answer(b), 25); });
   const say = b => { const f = AD20.encode(++n, b, 0x55); for (let i = 0; i < f.length; i += 20) c.onData(f.slice(i, i + 20)); };
-  const can = p => say([0x0A, 11, 8, 7, 0xE8, p.length, ...p, ...Array(7 - p.length).fill(0)]), W = x => [x >> 8 & 255, x & 255];
+  const W = x => [x >> 8 & 255, x & 255], T = (s, n = 0) => [...s.padEnd(n, '\0')].map(c => c.charCodeAt(0));
+  const can = p => { const f = y => say([0x0A, 11, 8, 7, 0xE8, ...y, ...Array(8 - y.length).fill(0)]); if (p.length < 8) return f([p.length, ...p]); f([0x10 | p.length >> 8, p.length & 255, ...p.slice(0, 6)]); for (let i = 6; i < p.length; i += 7) f([0x20 | (Math.floor(i / 7) + 1) & 15, ...p.slice(i, i + 7)]); };
+  const VIN = 'LSVXX2CA4J2000001', CYL = [0, 1, 0, 0, 2, 37]; // made up; not a real car
+  const more = (m, a) => { const c = CYL[a[0] - 0xA2]; return m === 9 ? { 2: [1, ...T(VIN)], 4: [1, ...T('DEMO CAL 0001', 16)] }[a[0]] : m === 0x22 ? { 0x90: T(VIN), 0x87: T('03H906000XX'), 0x97: T('V6 2.5l TSI  ') }[a[1]]
+    : m === 2 ? { 0: [0x7E, 0x1C, 0, 0], 2: [0x26, 0x26], 3: [8, 0], 4: [66], 5: [71], 6: [128], 7: [128], 0x0B: [48], 0x0C: [0x0B, 0x20], 0x0D: [0] }[a[0]]
+    : a[0] === 0 ? [0, 0, 0, 1] : a[0] % 32 === 0 && a[0] < 0xA0 ? [0, 0, 0, 1] : a[0] === 0xA0 ? [0x7E, 0, 0, 0] : c === undefined ? null : [0x0B, 0x24, 0, c >> 1, 0, 0, 255, 255, a[0], 0x0C, 0x24, 0, c, 0, 0, 255, 255]; };
   function answer(b) {
     const s = (Date.now() - t0) / 1000, wob = Math.sin(s / 3), rpm = 1500 + 500 * wob, V = 13.9 + .1 * wob;
     if (b[0] === 1) return say([0x0B, 0x60, 1, 1]);
     if (b[0] === 2) return say(b[2] === 0x80 ? [2, 1, 0x80, ...W(Math.round(V * 1000))] : [2, 1, b[2], 68, 69, 77, 79]);
-    const [m, p] = [b[6], b[7]]; if (m === 3) return can([0x43, 0]); if (m === 7) return can([0x47, 1, 0x26, 0x26]);
-    const D = { 0x0C: W(Math.round(rpm * 4)), 0x0D: [Math.round(45 + 15 * wob)], 0x05: [Math.min(92, 70 + s / 2) + 40 | 0], 0x04: [90], 0x0B: [55], 0x10: W(980), 0x11: [46], 0x06: [128], 0x07: [128], 0x03: [8], 0x34: [0x81, 0x90, 0x7F, 0xFF], 0x15: [8, 255], 0x2F: [140], 0x01: [0, 7, 0xE1, 0xE1] }[p];
+    const [m, p] = [b[6], b[7]]; if ([2, 6, 9, 0x22].includes(m)) { const a = b.slice(7, 6 + b[5]), r = more(m, a); return can(r ? [m + 0x40, ...a, ...r] : [0x7F, m, 0x12]); } if (m === 3) return can([0x43, 0]); if (m === 7) return can([0x47, 1, 0x26, 0x26]);
+    const D = { 0x0C: W(Math.round(rpm * 4)), 0x0D: [Math.round(45 + 15 * wob)], 0x05: [Math.min(92, 70 + s / 2) + 40 | 0], 0x04: [90], 0x0B: [55], 0x10: W(980), 0x11: [46], 0x06: [128], 0x07: [128], 0x03: [8], 0x34: [0x81, 0x90, 0x7F, 0xFF], 0x15: [8, 255], 0x2F: [140], 0x01: [0, 7, 0xE1, 0xE1], 0: [0xBE, 0x39, 0x88, 0x01], 0x20: [0, 2, 0x10, 0] }[p];
     if (D) can([0x41, p, ...D]);
   }
   c.close = () => { open = false; }; c.alive = () => open; return c;
@@ -376,7 +620,7 @@ function demoClient() {
 const STRIPS = [['volt', '电瓶电压', 'V', 2], ['temp', '水温', '°C', 0], ['rpm', '转速', '转', 0]];
 const SMALL = [['speed', '车速', 'km/h', 0], ['load', '发动机负荷', '%', 0], ['fuel', '油量', '%', 0], ['stft', '短期燃油修正', '%', 1], ['ltft', '长期燃油修正', '%', 1], ['thr', '节气门开度', '%', 1], ['map', '进气压力', 'kPa', 0], ['maf', '空气流量', 'g/s', 1], ['o2ma', '前氧电流', 'mA', 2], ['o2b', '后氧电压', 'V', 2]];
 const CELLS = [['燃油与氧传感器', ['stft', 'ltft', 'o2ma', 'o2b']], ['进气与负荷', ['load', 'thr', 'map', 'maf', 'fuel']]];
-const TABS = [['live', '车况', '<path d="M3.500 15a7 7 0 1 1 13 0M10 12l3-4"/>'], ['codes', '故障', '<path d="M10 3 2.500 16.500h15zM10 8.500v3.500M10 14.300v.1"/>'], ['care', '保养', '<path d="M12.500 3.500a4 4 0 0 0-3.700 5.600L3.500 14.400l2.100 2.100 5.300-5.300a4 4 0 0 0 5.400-4.700l-2.300 2.200-2-.5-.5-2z"/>'], ['log', '行程', '<path d="M6 17 8 3M14 17 12 3M10 4v2M10 9v2M10 14v2"/>']];
+const TABS = [['live', '车况', '<path d="M3.500 15a7 7 0 1 1 13 0M10 12l3-4"/>'], ['codes', '诊断', '<path d="M10 3 2.500 16.500h15zM10 8.500v3.500M10 14.300v.1"/>'], ['care', '保养', '<path d="M12.500 3.500a4 4 0 0 0-3.700 5.600L3.500 14.400l2.100 2.100 5.300-5.300a4 4 0 0 0 5.400-4.700l-2.300 2.200-2-.5-.5-2z"/>'], ['log', '行程', '<path d="M6 17 8 3M14 17 12 3M10 4v2M10 9v2M10 14v2"/>']];
 const show = (k, n) => { const x = get(k); return x === null ? '—' : (Math.abs(x) < .5 * 10 ** -n ? 0 : x).toFixed(n).replace('-', '−'); };
 const nice = t => { const d = new Date(t), hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`; return day(t) === day() ? `今天 ${hm}` : `${d.getFullYear() === new Date().getFullYear() ? '' : d.getFullYear() + '年'}${d.getMonth() + 1}月${d.getDate()}日 ${hm}`; };
 const put2 = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };          // leave the page alone when nothing changed
@@ -418,6 +662,7 @@ function draw() {
     $('sub').textContent = (demo ? '演示数据，不是你的车。' : '') + (!on ? msg || '连接后，这里会显示车辆的实时状态。' : noCar ? '请把车打到 ON 档' : top ? top.tip : '正在监测和记录') + (canSave ? '' : ' 注意：浏览器不允许保存数据，请先备份。');
     $('go').textContent = off ? '连接盒子' : demo ? '退出演示' : '断开'; $('go').className = off ? 'main' : ''; $('demo').hidden = !off; $('mute').hidden = off; $('mute').textContent = muted ? '报警声已关' : '报警声已开';
     $('idle').hidden = !off; $('busy').hidden = off; dials();
+    diagnose(); put2($('health'), R.F.live || R.F.when ? `<h2>${R.say}${R.F.live ? '' : '（上次连接的数据）'}</h2>${DIAG.strip(R)}` : '');
     if (off) { const s = db.items.map(i => [i, left(i)]).filter(x => x[1].f < 9).sort((a, b) => a[1].f - b[1].f).slice(0, 3); put2($('nextcare'), s.map(([i, l]) => `<div class="line"><div><h3>${esc(i.name)}</h3></div><span class="chip ${l.cls}">${l.t.split('，')[0]}</span></div>`).join('') || '<p class="dim">在“保养”里填上里程和上次保养，这里就会提醒。</p>'); }
     else { put2($('alerts'), active.slice(1).map(a => `<div class="say ${a.lv > 1 ? 'bad' : ''}"><span class="mark ${a.lv > 1 ? 'bad' : ''}">!</span><div><h3>${esc(a.t)}</h3><p>${esc(a.tip)}</p></div></div>`).join(''));
       put2($('grid'), CELLS.map(([h, ks]) => `<h2>${h}</h2><div class="cells">${ks.map(k => { const [, n, u, dp] = SMALL.find(s => s[0] === k); return `<div><span>${n}</span><b>${show(k, dp)}</b><small>${u}</small></div>`; }).join('')}</div>`).join('')); }
@@ -426,14 +671,16 @@ function draw() {
   if (page === 'log' && trip) drawChart();
 }
 let codeSig = '';
-const ev = c => { const e = evidence(c); return '<h4>数据怎么说</h4>' + (e.length ? `<ul>${e.map(([ok, t]) => `<li><span class="mark ${ok ? '' : 'no'}" role="img" aria-label="${ok ? '支持' : ok === 0 ? '不支持' : '不确定'}">${ok ? '✓' : ok === 0 ? '×' : '?'}</span><span>${esc(t)}${ok ? '' : ok === 0 ? '（不支持）' : '（不确定）'}</span></li>`).join('')}</ul>` : '<p>没有能直接对应这个代码的数据。</p>'); };
 const NAMES = () => [...STRIPS, ...SMALL];
 const snapText = h => h.snap ? NAMES().filter(([k]) => k in h.snap.v).map(([k, n, u, dp]) => `${n} ${(+h.snap.v[k]).toFixed(dp)} ${u}`).join('，') : '';
-function drawCodes() {
-  const seen = shown(), sig = JSON.stringify([cur, state, db.codes, db.todo.map(t => [t.code, t.done]), seen.map(evidence)]); if (sig === codeSig) return; codeSig = sig;
-  $('codeinfo').textContent = cur.t ? `${nice(cur.t)} 读取，每分钟复查` + (cur.conf && cur.pend ? '' : '。部分项目车辆没有回应') : '连接后自动读取，之后每分钟复查一次。';
-  $('codes').innerHTML = seen.map(c => { const [t, tip, st] = info(c), ok = cur.conf?.includes(c), has = db.todo.some(x => x.code === c && !x.done);
-    return `<article class="code"><b>${esc(c)}</b><span class="chip ${ok ? 'bad' : 'warn'}">${ok ? '已确认' : '待定'}</span><h3>${esc(t)}</h3><p>${esc(tip)}</p>${ev(c)}${st.length ? `<h4>建议检查顺序</h4><ol class="steps">${st.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}<p class="dim" style="font-size:14px">数据只能缩小范围，最后是哪个零件要靠实际测量确认。</p><button class="${has ? '' : 'main'}" data-todo="${esc(c)}" ${has ? 'disabled' : ''}>${has ? '已在待修' : '加入待修'}</button></article>`; }).join('') || `<div class="empty">${cur.conf && cur.pend ? '没有读到故障码。' : '连接盒子后，这里会列出故障码、数据依据和检查顺序。'}</div>`;
+let R = null, diagAt = 0, showVin = false;
+const inTodo = c => db.todo.some(x => x.code === c && !x.done);
+function diagnose(force) { if (!force && Date.now() - diagAt < 3000) return R; diagAt = Date.now(); return R = DIAG.run(facts()); }
+function drawCodes(force) {
+  if ($('codes').contains(document.activeElement) && document.activeElement.value) return;      // typing the model name
+  diagnose(force); put2($('codes'), DIAG.html(R, { todo: inTodo, vin: showVin }));
+  $('codeinfo').textContent = cur.t ? `故障码 ${nice(cur.t)} 读取，每分钟复查` + (cur.conf && cur.pend ? '' : '。部分项目车辆没有回应') : '连接后自动读取，之后每分钟复查一次。';
+  const sig = JSON.stringify(db.codes); if (sig === codeSig) return; codeSig = sig;
   $('hist').innerHTML = Object.entries(db.codes).sort((a, b) => b[1].last - a[1].last).map(([c, h]) => `<div class="line"><span class="v">${esc(c)}</span><div><h3>${esc(info(c)[0])}</h3><p>首次 ${nice(h.first)}，最近 ${nice(h.last)}，${+h.n} 次连接中出现</p>${h.snap ? `<details><summary>第一次记录时的数据</summary><p>${esc(snapText(h))}</p></details>` : ''}</div></div>`).join('') || '<p class="dim">还没有记录。</p>';
 }
 function left(i) { // how much is left before an item is due
@@ -475,7 +722,7 @@ function drawLog() {
   drawChart();
   put2($('trips'), db.trips.map(t => `<div class="line"><div><h3>${nice(t.start)}</h3><p>${(+t.km).toFixed(1)} km，${mins(t).join(' ')}，${volts(t)} V，最高 ${heat(t)} °C</p>${t.alerts.length ? `<p>${t.alerts.map(a => `<span class="chip warn" style="margin:4px 5px 0 0">${esc(a)}</span>`).join('')}</p>` : ''}</div></div>`).join('') || '<p class="dim">还没有行程记录，连接后会自动记录。</p>');
 }
-function drawAll() { codeSig = ''; draw(); drawCare(); drawLog(); drawCodes(); }
+function drawAll() { codeSig = ''; diagAt = 0; draw(); drawCare(); drawLog(); drawCodes(true); }
 function go(p) { page = p; for (const [x] of TABS) $('p-' + x).hidden = x !== p; drawAll(); scrollTo(0, 0); }
 
 // ---------- actions ----------
@@ -488,7 +735,9 @@ $('demo').onclick = () => { stash = db; db = JSON.parse(JSON.stringify(db)); run
 $('mute').onclick = () => { muted = !muted; draw(); };
 $('odosave').onclick = () => { const n = num($('odo').value); if (n === null) return $('odo').focus(); db.odo = n; save(); $('odo').value = ''; $('odo').blur(); drawCare(); draw(); };
 $('addtodo').onclick = () => { const t = $('newtodo').value.trim(); if (!t) return $('newtodo').focus(); db.todo.push({ id: uid(), t, at: Date.now() }); $('newtodo').value = ''; save(); drawCare(); draw(); };
-$('codes').onclick = e => { const c = btn(e)?.dataset.todo; if (!c) return; db.todo.push({ id: uid(), code: c, t: `${c} ${info(c)[0]}`, at: Date.now() }); save(); drawCodes(); };
+$('codes').onsubmit = e => { e.preventDefault(); db.carname = e.target.n.value.trim(); document.activeElement.blur(); e.target.n.value = ''; save(); drawCodes(true); };
+$('health').onclick = e => { const b = btn(e); if (b) { go('codes'); $('d-' + b.dataset.diag)?.scrollIntoView({ block: 'center' }); } };
+$('codes').onclick = e => { const d = btn(e)?.dataset; if (!d) return; if ('vin' in d) showVin = !showVin; if (d.note) db.notes = { ...db.notes, [d.note]: !db.notes?.[d.note] }; if (d.code) db.todo.push({ id: uid(), code: d.code, t: d.t, at: Date.now() }); save(); drawCodes(true); };
 $('todo').onclick = e => { const b = btn(e); if (!b) return; const { done, rm } = b.dataset, t = db.todo.find(x => x.id === (done || rm)); if (!t) return;
   if (rm) { if (!sure(b)) return; db.todo = db.todo.filter(x => x !== t); } else t.done = t.done ? null : Date.now(); save(); drawCare(); draw(); };
 let editing = null;
@@ -504,7 +753,7 @@ $('report').onclick = () => {
   const all = [...(cur.conf || []).map(c => [c, '已确认']), ...(cur.pend || []).filter(c => !cur.conf?.includes(c)).map(c => [c, '待定'])];
   L.push('', `故障码（${cur.t ? clock(cur.t) : '本次未读取'}）：`, ...(all.length ? all.map(([c, s]) => `- ${c}（${s}）${info(c)[0]}`) : [cur.conf && cur.pend ? '- 无' : '- 未读到完整结果']));
   const h = Object.entries(db.codes); if (h.length) L.push('', '出现过的故障码：', ...h.map(([c, x]) => `- ${c}：首次 ${clock(x.first)}，最近 ${clock(x.last)}，${x.n} 次连接中出现` + (x.snap ? `\n  当时数据：${snapText(x)}` : '')));
-  for (const [c] of all) { const e = evidence(c); if (e.length) L.push('', `${c} 数据分析：`, ...e.map(([ok, t]) => `- [${ok ? '支持' : ok === 0 ? '不支持' : '不确定'}] ${t}`)); }
+  L.push(DIAG.text(diagnose(true)));
   if (state === 'on') L.push('', '当前读数：', ...NAMES().map(([k, n, u, dp]) => `- ${n}：${show(k, dp)} ${u}`), `- 燃油系统状态：${{ 1: '开环（未达到条件）', 2: '闭环', 4: '开环（负荷或减速）', 8: '开环（系统故障）', 16: '闭环（传感器有故障）' }[get('fuelsys')] || '—'}`);
   if (db.trips.length) L.push('', '最近行程：', ...db.trips.slice(0, 5).map(t => `- ${clock(t.start)}：运转电压 ${t.vmin === null ? '—' : t.vmin.toFixed(2) + ' 到 ' + t.vmax.toFixed(2)} V，最高水温 ${t.tmax === null ? '—' : Math.round(t.tmax)} °C`));
   const td = db.todo.filter(t => !t.done); if (td.length) L.push('', '待修：', ...td.map(t => '- ' + t.t));
@@ -512,6 +761,6 @@ $('report').onclick = () => {
 $('backup').onclick = () => give(JSON.stringify(db), '备份已复制，请粘贴到备忘录保存。');
 $('restore').onclick = () => { $('out').hidden = false; $('out').value = ''; $('dorestore').hidden = false; $('copied').textContent = '把备份内容粘贴到下面，再点最下面的“恢复”。会覆盖现在的数据。'; $('out').focus(); };
 $('dorestore').onclick = () => { if (state !== 'off') return $('copied').textContent = '请先断开连接再恢复。'; try { const d = JSON.parse($('out').value); if (!valid(d)) throw 0; db = { ...fresh(), ...d }; save(); $('dorestore').hidden = $('out').hidden = true; drawAll(); $('copied').textContent = '已恢复。'; } catch { $('copied').textContent = '内容不完整或格式不对，没有改动现有数据。'; } };
-buildDials(); go('live');
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent: DIAG.css })); buildDials(); go('live');
 })();
 </script></body></html>
